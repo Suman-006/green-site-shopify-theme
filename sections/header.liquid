@@ -1,0 +1,233 @@
+<div class="bg-green py-2 md:px-6">
+  {% render 'header-topbar' %}
+</div>
+
+<header class="relative border-b border-greyTone">
+  <div class="container xl:max-w-[1640px] 2xl:max-w-full py-2 md:py-6 flex items-center justify-between">
+    <div class="flex justify-between items-center">
+      <a href="{{ routes.root_url }}" class="max-w-[20vh] lg:w-[160px]" title="Home link">
+        {%- if settings.logo != blank -%}
+          <img
+            src="{{ settings.logo | image_url}}"
+            alt="main-logo"
+            title=" "
+            width="100%"
+            height="100%"
+            loading="lazy"
+            class="w-full lg:max-w-[160px] object-contain"
+          >
+        {%- else -%}
+          <span class="h2">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-4 xl:hidden">
+      <!--
+        <a href="/wishlist" class="border-2 borderlightGray w-max p-2 rounded-full relative group">
+          <img
+            src="{{ 'wishlist-icon.svg' | asset_url }}"
+            alt="wishlist-icon"
+            title="wishlist-icon"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            class="w-4 h-4 group-hover:scale-[0.80] duration-300"
+          >
+
+          <span
+            class="absolute top-0 -translate-y-1/2 -right-2 w-5 h-5 rounded-full bg-redTone inline-block font-Inter font-semibold text-[9px] text-white flex items-center justify-center"
+            >2</span
+          >
+        </a>
+      -->
+      {% if settings.cart_type == 'drawer' %}
+        <a href="javascript:;" class="border-2 borderlightGray w-max p-2 rounded-full relative group" title="cart link">
+          <img
+            src="{{ 'add-to-cart-dark.png' | asset_url }}"
+            alt="add-to-cart"
+            title="add-to-cart"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            class="w-5 h-5 group-hover:scale-[0.80] duration-300 object-contain cart-link"
+          >
+        </a>
+      {% else %}
+        <a href="/cart" class="border-2 borderlightGray w-max p-2 rounded-full relative group" title="cart link">
+          <img
+            src="{{ 'add-to-cart-dark.png' | asset_url }}"
+            alt="add-to-cart"
+            title="add-to-cart"
+            width="100%"
+            height="100%"
+            loading="lazy"
+            class="w-5 h-5 group-hover:scale-[0.80] duration-300 object-contain"
+          >
+
+          <span class="cart_count absolute top-0 -translate-y-1/2 -right-2 w-5 h-5 rounded-full bg-redTone inline-block font-Inter font-semibold text-[9px] text-white flex items-center justify-center">
+            {{ cart.item_count }}
+          </span>
+        </a>
+      {% endif %}
+
+      {% comment %} SEARCH AREA {% endcomment %}
+      <div>
+        {% render 'header-search', id: 'mobile-search' %}
+      </div>
+      {% comment %} SEARCH AREA {% endcomment %}
+
+      <button class="ms-2" id="toggle-btn">
+        <svg width="24" height="24" viewBox="0 0 34 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 23H34V19.1667H0V23ZM0 13.4167H34V9.58333H0V13.4167ZM0 0V3.83333H34V0H0Z" fill="#666666" />
+        </svg>
+      </button>
+    </div>
+
+    <div
+      class="max-xl:p-4 max-xl:absolute max-xl:top-[200%] max-xl:left-0 max-xl:z-30 duration-300 max-xl:opacity-0 invisible xl:visible bg-white w-full"
+      id="container-menu"
+    >
+      <div class="ps-4 pe-0 me-0 space-x-6 flex flex-col xl:flex-row xl:items-center justify-end">
+        <nav>
+          <ul class="flex flex-col xl:flex-row xl:items-center gap-5 xl:gap-0 min-[2240px]:gap-6 max-xl:h-[50vh] max-xl:overflow-y-auto">
+            {% for link in linklists[section.settings.mainmenu].links %}
+              <li class="relative flex items-center ">
+                <div class="inline-block text-left group flex items-center">
+                  <div class="flex items-center gap-2 relative">
+                    <a
+                      class="ss header-anchor font-Inter font-semibold text-sm lg:text-[14px] xl:text-[14px]  min-[1640px]:text-[15.5px] min-[1730px]:text-[17px] min-[1940px]:text-xl text-blackTone uppercase hover:border-redTone border-b-2 border-transparent duration-300"
+                      href="{{ link.url }}"
+                      target="{% if link.title == "Digital Brochure" %}_blank{% endif %}"
+                    >
+                      {{- link.title }}
+                    </a>
+
+                    {% if link.links.size > 0 %}
+                      <svg
+                        class="group-hover:rotate-180 duration-300"
+                        width="14"
+                        height="9"
+                        viewBox="0 0 14 9"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <line y1="-0.900329" x2="8.72019" y2="-0.900329"
+                          transform="matrix(0.707107 0.707107 0.707107 -0.707107 2 1)" stroke="#333333"
+                          stroke-width="1.80066" />
+                        <path d="M6.5 7.5L12.6578 1.63662" stroke="#333333" stroke-width="1.80066" />
+                      </svg>
+                  
+                    {% endif %}
+                  </div>
+                  {% if link.links.size > 0 %}
+                    <div
+                      class="absolute top-full translate-y-4 group-hover:translate-y-0 max-xl:left-0 right-0 z-10 xl:w-max max-w-full lg:max-w-[220px] bg-white focus:outline-none opacity-0 invisible group-hover:opacity-100 group-hover:visible duration-300"
+                    >
+                      <div class="p-4 space-y-4">
+                        {% for sublink in link.links %}
+                          <a
+                            class="font-Inter font-semibold text-sm md:text-base text-blackTone uppercase hover:border-redTone border-b-2 border-transparent duration-300 block"
+                            href="{{ sublink.url }}"
+                          >
+                            {{- sublink.title }}
+                          </a>
+                        {% endfor %}
+                      </div>
+                    </div>
+                  {% endif %}
+                </div>
+                 <!-- ✅ separator for ALL items -->
+  {% if forloop.last == false %}
+    <span class="hidden xl:inline-block mx-3  min-[1650px]:mx-4 min-[2030px]:mx-6 text-xl font-bold text-blackTone pb-[6px]">|</span>
+  {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+
+        <!--
+          <a href="/wishlist" class="border-2 borderlightGray w-max p-2 rounded-full relative group max-xl:hidden">
+            <img
+              src="{{ 'wishlist-icon.svg' | asset_url }}"
+              alt="wishlist-icon"
+              title="wishlist-icon"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              class="w-6 h-6 group-hover:scale-[0.80] duration-300"
+            >
+
+            <span
+              class="absolute top-0 -translate-y-1/2 -right-2 w-5 h-5 rounded-full bg-redTone inline-block font-Inter font-semibold text-[10px] text-white flex items-center justify-center"
+              >2</span
+            >
+          </a>
+        -->
+
+        {% if settings.cart_type == 'drawer' %}
+          <a
+            href="javascript:;"
+            class="border-2 borderlightGray w-max p-2 rounded-full relative group max-xl:hidden"
+            aria-label="Open Cart"
+          >
+            <img
+              src="{{ 'add-to-cart-dark.png' | asset_url }}"
+              alt="add-to-cart"
+              title="add-to-cart"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              class="w-6 h-6 group-hover:scale-[0.80] duration-300 cart-link"
+            >
+          </a>
+        {% else %}
+          <a href="/cart" class="border-2 borderlightGray w-max p-2 rounded-full relative group max-xl:hidden">
+            <img
+              src="{{ 'add-to-cart-dark.png' | asset_url }}"
+              alt="add-to-cart"
+              title="add-to-cart"
+              width="100%"
+              height="100%"
+              loading="lazy"
+              class="w-6 h-6 group-hover:scale-[0.80] duration-300"
+            >
+
+            <span class="cart_count absolute top-0 -translate-y-1/2 -right-2 w-5 h-5 rounded-full bg-redTone inline-block font-Inter font-semibold text-[10px] text-white flex items-center justify-center">
+              {{ cart.item_count }}
+            </span>
+          </a>
+        {% endif %}
+
+        {% comment %} SEARCH AREA {% endcomment %}
+        <div class="max-xl:hidden">
+          {% render 'header-search', id: 'desktop-search' %}
+        </div>
+        {% comment %} SEARCH AREA {% endcomment %}
+      </div>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email"
+    },
+    {
+      "type": "link_list",
+      "id": "mainmenu",
+      "label": "Main Menu"
+    }
+  ]
+}
+{% endschema %}

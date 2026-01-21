@@ -1,0 +1,54 @@
+{% assign additional_products = product.metafields.custom.additonal_products.value %}
+
+{% if additional_products %}
+<section class="py-7 md:py-14">
+    <div class="container">
+        <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">You Might Also Like</h2>
+
+        <div
+            class="grid md:grid-cols-2 lg:grid-cols-3 text-center gap-5 sm:gap-8 xl:gap-12 pt-4 sm:pt-8">
+            
+            {% for additional_product in additional_products %}
+            <div class="border-2 border-greyTone p-5 sm:p-8 xl:p-12 flex flex-col items-center gap-6 h-full">
+                <a href="{{ shop.url | append: '/products/' | append: additional_product.handle }}" title="Featured Image">
+                  <img 
+                      class="max-lg:max-w-1/2 max-lg:max-h-60" 
+                      src="{{ additional_product.featured_image | img_url: 'medium' }}" 
+                      alt="{{ additional_product.featured_image.alt | default: 'Image of ' | append: additional_product.title }}" 
+                      title="{{ additional_product.title }}" 
+                      height="100%" 
+                      width="100%"/>
+                 </a>
+
+
+                <h3 class="text-xl md:text-medium font-semibold font-Golos text-blackTone">
+                    <a href="{{ shop.url | append: '/products/' | append: additional_product.handle }}" title="Product Title">
+                        {% assign words = additional_product.title | split: ' ' %}
+                            {% assign truncated_title = words | slice: 0, 5 | join: ' ' %}
+                            <!-- Limit to first 5 words -->
+                            {{ truncated_title -}}
+                            {%- if words.size > 5 %}...{% endif %}
+                    </a>
+                </h3>
+                <a href="{{ shop.url | append: '/products/' | append: additional_product.handle }}" title="Add to cart"
+                    class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max text-white px-10 py-3 rounded-[30px]">
+                    <span class="font-Golostext-xl md:text-2xl font-semibold leading-[0]">Add to cart </span>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Additional Products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Additional Products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+<section class="py-12 xl:py-20">
+  <div class="container space-y-6">
+      <h1
+    class="font-Golos font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-blackTone uppercase leading-normal text-center pb-5 mb-10"
+  >
+    Search Results
+  </h1>
+ 
+<!-- *****end****** -->
+<!-- /templates/search.liquid -->
+{% comment %}
+  To return only products or pages in results:
+    - http://docs.shopify.com/manual/configuration/store-customization/return-only-product-in-storefront-search-results
+    - Or manually add type=product or type=page to the search URL as a parameter
+{% endcomment %}
+
+{% comment %}
+  Set grid_results to true and set search results as a grid instead of a list.
+  This works well when your search is only for products.
+{% endcomment %}
+
+{% assign respond_js_secret_key = shop.domain | md5 %}
+{% unless search.terms == respond_js_secret_key %}
+  {% comment %}
+    Avoid accessing search.results before the opening paginate tag.
+    If you do, the pagination of results will be broken.
+  {% endcomment %}
+  {% paginate search.results by 12 %}
+        <div class="collection-row">
+          <div class="collection-grid" id="ProductGridContainer">
+            <div
+              class="CollectionInner__Products collection g_collection_wrap"
+              id="product-grid"
+              data-id="template--16474174685353__product-grid"
+            >
+              <div
+                id="AjaxinateContainer"
+                class="
+                  ProductList  mb-14 g_collection_row grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 flex-wrap
+                  collection_row ProductList--grid  Grid text-center"
+                data-mobile-count=""
+                data-desktop-count=""
+              >
+                {% if search.performed %}
+                  
+                  {% for item in search.results %}
+                    {% render 'card-product', card_product: item %}
+                  {% endfor %}
+
+                {% endif %}
+              </div>
+             
+                  {% if paginate.pages > 1 %}
+                    {% render 'pagination', paginate: paginate, anchor: '' %}
+                  {% endif %}
+          
+            </div>
+          </div>
+        </div>
+  {% endpaginate %}
+
+{% else %}
+  <p class="text-center font-Golos text-md">No Matching result found.</p>
+  {% layout none %}
+{% endunless %}
+  </div>
+</section>

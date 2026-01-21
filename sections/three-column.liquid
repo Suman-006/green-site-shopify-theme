@@ -1,0 +1,110 @@
+{% assign section_alignment = '' %}
+{% assign margin_x = '' %}
+{% case section.settings.alignment %}
+  {% when 'Left' %}
+    {% assign section_alignment = 'text-start' %}
+    {% assign margin_x = 'me-auto' %}
+  {% when 'Center' %}
+    {% assign section_alignment = 'text-center' %}
+    {% assign margin_x = 'mx-auto' %}
+  {% when 'Right' %}
+    {% assign section_alignment = 'text-end' %}
+    {% assign margin_x = 'ms-auto' %}
+{% endcase %}
+<section class="container py-14 md:py-20 {{ section_alignment }}">
+  <div>
+    {% if section.settings.title != blank %}
+      <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">{{ section.settings.title }}</h2>
+    {% endif %}
+    {% if section.settings.text != blank %}
+      <div class="font-Golos text-base md:text-lg font-normal pt-3">{{ section.settings.text }}</div>
+    {% endif %}
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 py-8">
+    {% for block in section.blocks %}
+      <div class="border border-greyTone p-4 lg:p-8">
+        {% if block.settings.image != blank %}
+          <div class="mb-5">
+            <img 
+              src="{{ block.settings.image | img_url: 'master' }}" 
+              alt="Box Image" 
+              title="Box Image" 
+              class="object-cover w-[50px] h-[50px] rounded-full {{ margin_x }}"
+              width="100%" height="100%"
+            />
+          </div>
+        {% endif %}
+        <h3 class="text-base md:text-xl font-semibold font-Inter text-blackTone">{{ block.settings.title }}</h3>
+        <div class="font-Inter text-base md:text-lg font-normal pt-3">{{ block.settings.text }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+"name": "Three Column",
+"max_blocks": 6,
+"settings": [
+ {
+    "type": "text",
+    "id": "title",
+     "label": "Title"
+  },
+  {
+    "type": "richtext",
+    "id": "text",
+    "label": "Text"
+  },
+  {
+    "type": "radio",
+    "id": "alignment",
+    "label": "Alignment",
+    "default": "Left",
+    "options": [
+      {
+        "value": "Left",
+        "label": "Left"
+      },
+      {
+        "value": "Center",
+        "label": "Center"
+      },
+      {
+        "value": "Right",
+        "label": "Right"
+      }
+    ]
+  }
+],
+"blocks": [
+  {
+    "type": "column",
+    "name": "Column",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Box Image"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "text",
+        "label": "Text"
+      }
+    ]
+  }
+],
+"presets": [
+  {
+    "name": "Three Column",
+  }
+]
+}
+{% endschema %}

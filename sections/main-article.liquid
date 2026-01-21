@@ -1,0 +1,64 @@
+<section class="py-14 md:py-20">
+    <div class="custom-article-wrapper container space-y-4">
+      <div class="flex gap-6 items-start">
+        <div class="space-y-2">
+          <div class="flex gap-6 items-center">
+  
+            <div class="space-y-2">
+              <div
+                class="flex items-center gap-2 font-Golos text-sm md:text-md text-black font-semibold tracking-[1.8px] capitalize"
+              >
+                <span>
+                  <a href="{{ blog.url }}" title="Blog Title">{{ blog.title }}</a>
+                </span>
+                <p>/ {{ article.published_at | date: '%B %d, %Y' }}</p>
+              </div>
+              <h1 class="font-Golos text-xl md:text-3xl leading-normal capitalize">
+                {{ article.title }}
+              </h1>
+            </div>
+          </div>
+          {% if article.excerpt %}
+            <div class="article-excerpt font-Inter font-normal text-md md:text-lg">
+              <p>{{ article.excerpt | strip_html | truncatewords: 30 }}</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+  
+      <div class="custom-article-header">
+        {% if article.image %}
+          <img
+            src="{{ article.image.src | image_url }}"
+            alt="{{ article.image.alt | escape }}"
+            class="featured-image h-full max-h-[220px] md:max-h-[560px] w-full object-cover rounded"
+            width="100%"
+            height="100%"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+  
+      <div
+        class="custom-article-content md:max-w-[98%] mx-auto font-Inter font-normal text-md md:text-lg "
+      >
+        {{ article.content }}
+  
+        {% comment %} <div {{ block.shopify_attributes }}>
+          {% assign share_url = request.origin | append: article.url %}
+          {% render 'share-button', block: block, share_link: share_url %}
+        </div> {% endcomment %}
+      </div>
+
+      <div class="custom-article-footer pt-4 font-Inter font-normal text-md md:text-lg">
+        <a href="{{ blog.url }}" class="font-Golos flex gap-4 items-center justify-center" title="Back to Blogs">
+            <span class="icon-wrap">
+              <img src="{{ 'icon-arrow.svg' | asset_url }}" alt="Search Icon"  width="100" height="100" class="w-5 h-5 object-contain rotate-180">
+            </span>
+            <span>{{ 'blogs.article.back_to_blog' | t: title: blog.title | escape }}</span>
+        </a>
+      </div>
+      
+    </div>
+  </section>
+  

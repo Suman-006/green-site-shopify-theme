@@ -1,0 +1,104 @@
+<section class="pb-14 md:pb-20" id="home_products">
+  <div class="container">
+    <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">{{ section.settings.title }}</h2>
+    <div class="product_slider pt-4 sm:pt-8">
+      {% for block in section.blocks %}
+        <div>
+            <a href="{{ block.settings.url }}" title="{{ block.settings.title }}" title="Product Link">
+                <div class="h-full border-2 border-greyTone p-6 flex flex-col gap-7 md:gap-10 justify-between">
+                    <img class="object-contain mx-auto aspect-square" src="{{ block.settings.image | img_url: 'master'}}" alt="{{ block.settings.title }}" title="{{ block.settings.title }}" height="100%" width="100%">
+                    <h3 class="text-base sm:text-xl font-semibold font-Golos text-blackTone text-center">
+                        {{ block.settings.title }}
+                    </h3>
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-Golos font-semibold text-xl xl:text-2xl text-redTone">{{ block.settings.price }}</h4>
+                        <span class="bg-green p-2 rounded-full">
+                            <img src="{{ 'add-to-cart.svg' | asset_url }}" alt="cart" title="cart" class="w-full h-full object-contain" width="100%" height="100%" loading="lazy">
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="flex items-center justify-center gap-10 pt-6 sm:pt-10 lg:pt-14">
+      <button class="slick-prod-prev" title="slick-prod-prev">
+        <svg
+          class="max-lg:w-8"
+          width="43"
+          height="30"
+          viewBox="0 0 43 30"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <line y1="-1" x2="40.3213" y2="-1" transform="matrix(-1 0 0 1 42.1023 15.2729)" stroke="#333333"
+            stroke-width="2" />
+          <line x1="15.4211" y1="0.707107" x2="0.707127" y2="15.4211" stroke="#333333" stroke-width="2" />
+          <line x1="0.707107" y1="14.0072" x2="15.9285" y2="29.2286" stroke="#333333" stroke-width="2" />
+        </svg>
+      </button>
+      <button class="slick-prod-next" title="slick-prod-next">
+        <svg
+          class="max-lg:w-8"
+          width="43"
+          height="30"
+          viewBox="0 0 43 30"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <line x1="0.897705" y1="14.2729" x2="41.219" y2="14.2729" stroke="#333333" stroke-width="2" />
+          <line y1="-1" x2="20.8088" y2="-1" transform="matrix(0.707107 0.707107 0.707107 -0.707107 28.286 0)"
+            stroke="#333333" stroke-width="2" />
+          <line y1="-1" x2="21.5263" y2="-1" transform="matrix(-0.707107 0.707107 0.707107 0.707107 43 14.7144)"
+            stroke="#333333" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Latest Products",
+"settings": [
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading"
+    }
+  ],
+    "blocks": [
+    {
+      "type": "text",
+      "name": "Product Card",
+      "settings": [
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Product Url"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Product Title"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Product Price"
+        },
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Latest Products"
+    }
+  ]
+}
+{% endschema %}

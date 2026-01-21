@@ -1,0 +1,49 @@
+<div class="article-card flex flex-col border h-full">
+  <div class="relative">
+    {% if show_image and article.image %}
+      <img
+        src="{{ article.image | image_url }}"
+        alt="{{ article.image.alt | escape }}"
+        title="Blog Image"
+        class="article-image w-full object-cover h-[280px] md:h-[220px] xl:h-[240px]"
+        width="100%"
+        height="100%"
+        loading="lazy"
+      >
+    {% endif %}
+    <div class="lg:flex lg:justify-between">
+      {% if show_date %}
+        <p class="article-date font-Inter text-sm md:text-md text-black  capitalize p-1 md:p-3">
+          {{ article.published_at | date: '%B %d, %Y' }}
+        </p>
+      {% endif %}
+      {% if show_author %}
+        <p class="article-author font-Inter text-sm md:text-md text-black  capitalize p-1 md:p-3">
+          author: {{ article.author }}
+        </p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="py-6 p-3 flex flex-col gap-3 justify-between h-full">
+    <div class="space-y-3">
+      <h2 class="article-title font-Golos font-semibold text-lg md:text-xl uppercase leading-normal text-black">
+        <a class="hover:text-green duration-300" title="Blog Title" href="{{ article.url }}">{{ article.title }}</a>
+      </h2>
+
+      {% if article.excerpt %}
+        <p class="article-excerpt font-Inter text-md md:text-base tracking-[1.8px] capitalize">
+          {% comment %} {{ article.excerpt | strip_html | truncatewords: 20 }} {% endcomment %}
+          {{ article.content | strip_html | truncatewords: 20 }}
+        </p>
+      {% endif %}
+    </div>
+
+    <!-- <p class="font-Inter text-md md:text-base tracking-[1.8px] capitalize">
+      <a href="{{ article.url }}" title="Blog Details" class="flex gap-1 items-center hover:text-green duration-300 group">
+        read more
+      </a>
+    </p> -->
+  </div>
+</div>
+  

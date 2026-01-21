@@ -1,0 +1,103 @@
+<section class="subscribe_form bg-green py-16 text-center">
+  <div class="container">
+    {% comment %} <img src="{{ 'mail.svg' | asset_url }}" alt="mail" title="mail" class="w-10 h-10 object-contain mx-auto" height="100%" width="100%"> {% endcomment %}
+    <p class="font-Golos text-white text-sm lg:text-2xl font-normal">
+      {{ section.settings.smalltitle }}
+    </p>
+    <h2 class="font-Golos text-white text-xl sm:text-2xl lg:text-5xl pt-2 pb-4">{{ section.settings.title }}</h2>
+    <p class="font-Golos text-white text-base sm:text-medium font-normal">
+      {{ section.settings.subtitle }}
+    </p>
+    {%- form 'customer', id: 'ContactFooter', class: 'footer__newsletter newsletter-form mt-12 font-Golos' -%}
+      <div class="flex flex-col sm:flex-row max-sm:gap-3 max-w-[940px] mx-auto sm:p-3 lg:px-6 sm:bg-white rounded-full">
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input
+          id="NewsletterForm--{{ section.id }}"
+          type="email"
+          name="contact[email]"
+          class="w-full p-3 font-Golos font-normal text-base md:text-medium text-gray-600 placeholder:text-[#CFCFCF] focus:outline-0 bg-transparent max-sm:bg-white rounded-full"
+          value="{{ form.email }}"
+          aria-required="true"
+          autocorrect="off"
+          autocapitalize="off"
+          autocomplete="email"
+          {% if form.errors %}
+            autofocus
+            aria-invalid="true"
+            aria-describedby="ContactFooter-error"
+          {% elsif form.posted_successfully? %}
+            aria-describedby="ContactFooter-success"
+          {% endif %}
+          placeholder="Your email address....." required 
+        >
+        <button
+          type="submit"
+          class="bg-redTone hover:bg-transparent duration-300 group border border-redTone flex items-center justify-center gap-4 text-blackTone px-10 py-2 rounded-full flex gap-5"
+          name="commit"
+          id="Subscribe"
+          title="subscribe"
+          aria-label="{{ 'newsletter.button_label' | t }}">
+          <span
+            class="font-Golos text-xl md:text-3xl font-semibold leading-normal text-white group-hover:text-redTone duration-300">Subscribe</span>
+          <svg width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line class="group-hover:stroke-redTone duration-300" x1="0.102295" y1="11.1992" x2="30.6507" y2="11.1992"
+              stroke="white" stroke-width="2" />
+            <line class="group-hover:stroke-redTone duration-300" y1="-1" x2="15.7652" y2="-1"
+              transform="matrix(0.707107 0.707107 0.707107 -0.707107 20.8523 0.62793)" stroke="white"
+              stroke-width="2" />
+            <line class="group-hover:stroke-redTone duration-300" y1="-1" x2="16.3088" y2="-1"
+              transform="matrix(-0.707107 0.707107 0.707107 0.707107 32 11.7759)" stroke="white" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+      
+      {%- if form.errors -%}
+        <small class="newsletter-form__message form__message" id="ContactFooter-error pt-4 text-white">
+          {{- form.errors.translated_fields.email | capitalize }}
+          {{ form.errors.messages.email -}}
+        </small>
+      {%- endif -%}
+      {%- if form.posted_successfully? -%}
+        <h3
+          class="newsletter-form__message newsletter-form__message--success form__message pt-4 text-white"
+          id="ContactFooter-success"
+          tabindex="-1"
+          autofocus >
+          {{- 'newsletter.success' | t }}
+        </h3>
+      {%- endif -%}
+
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Email Subscription",
+    "settings": [
+      {
+        "type": "text",
+        "id": "smalltitle",
+        "label": "Sub Text",
+        "default": "Stay In the Loop"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Heading",
+        "default": "Subscribe to Our Latest Updates!"
+      },
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Text",
+        "default": "Be the first to know about new collections and exclusive offers."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Email Subscription"
+      }
+    ]
+  }
+{% endschema %}

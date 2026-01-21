@@ -1,0 +1,51 @@
+{% assign matched_products = product.metafields.custom.matching_products.value %}
+{% if matched_products %}
+    <section class="py-8 sm:py-14 md:py-20" id="home_products">
+        <div class="container">
+            <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">
+                Some Other Products In The Same Categories
+            </h2>
+            <div class="product_slider pt-4 sm:pt-8">
+                {% for matched_product in matched_products %}
+                <div>
+                    <div class="h-full border-2 border-greyTone p-6 flex flex-col gap-3 md:gap-5">
+                        <a href="{{ shop.url | append: '/products/' | append: matched_product.handle }}" title="Product Link">
+                            <img class="w-1/2 lg:w-[162px] lg:h-[220px] cover mx-auto" src="{{ matched_product.featured_image | img_url: 'medium' }}" alt="{{ matched_product.featured_image.alt | escape }}" title="{{ matched_product.featured_image.alt | escape }}" height="100%" width="100%">
+                        </a>
+
+                        <h3 class="text-base sm:text-xl font-semibold font-Golos text-blackTone text-center">
+                            <a href="{{ shop.url | append: '/products/' | append: matched_product.handle }}" title="Product Title Link">
+                                {% assign words = matched_product.title | split: ' ' %}
+                                {% assign truncated_title = words | slice: 0, 5 | join: ' ' %}
+                                <!-- Limit to first 5 words -->
+                                {{ truncated_title -}}
+                                {%- if words.size > 5 %}...{% endif %}
+                            </a>
+                        </h3>
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-Golos font-semibold text-xl xl:text-2xl text-redTone ">{{ matched_product.price | money }}</h4>
+                            <a href="{{ shop.url | append: '/products/' | append: matched_product.handle }}" title="Add to cart link"
+                                class="bg-green hover:bg-green/80 border border-green duration-300 p-2 rounded-full">
+                                <img src="{{ 'add-to-cart.svg' | asset_url }}" alt="Add to cart icon" title="Add to cart icon" class="w-full h-full object-contain"
+                                    width="100%" height="100%" loading="lazy">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Matching Products",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Matching Products Section"
+    }
+  ]
+}
+{% endschema %}

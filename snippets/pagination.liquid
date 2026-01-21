@@ -1,0 +1,102 @@
+{% comment %}
+  Renders a set of links for paginated results. Must be used within paginate tags.
+
+  Usage:
+  {% paginate results by 2 %}
+    {% render 'pagination', paginate: paginate, anchor: '#yourID' %}
+  {% endpaginate %}
+
+  Accepts:
+  - paginate: {Object}
+  - anchor: {String} (optional) This can be added so that on page reload it takes you to wherever you've placed your anchor tag.
+{% endcomment %}
+
+<!-- {{ 'component-pagination.css' | asset_url | stylesheet_tag }} -->
+
+{%- if paginate.parts.size > 0 -%}
+  <div class="pagination-wrapper">
+    <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+      <ul class="pagination__list list-unstyled mt-12 md:mt-16 lg:mt-28 flex justify-center gap-3 sm:gap-6" role="list">
+        {%- if paginate.previous -%}
+          <li>
+            <a
+              href="{{ paginate.previous.url }}{{ anchor }}"
+              class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce max-[390px]:w-7 max-[390px]:h-7 w-10 md:w-12 h-10 md:h-12 group bg-greyTone/60 hover:bg-green text-blackTone hover:text-white duration-300 p-1 rounded-full flex items-center justify-center cursor-pointer inline-block"
+              aria-label="{{ 'general.pagination.previous' | t }}"
+            >
+              <span class="svg-wrapper">
+                <svg class="max-[390px]:w-3 w-4" width="32" height="23" viewBox="0 0 32 23" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <line class="stroke-blackTone group-hover:stroke-white duration-300" x1="31.8977"
+                        y1="12.1088" x2="1.3493" y2="12.1088" stroke="#333333" stroke-width="2" />
+                    <line class="stroke-blackTone group-hover:stroke-white duration-300" y1="-1"
+                        x2="15.7652" y2="-1"
+                        transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 11.1477 22.6801)"
+                        stroke="#333333" stroke-width="2" />
+                    <line class="stroke-blackTone group-hover:stroke-white duration-300" y1="-1"
+                        x2="16.3088" y2="-1"
+                        transform="matrix(0.707107 -0.707107 -0.707107 -0.707107 0 11.5321)"
+                        stroke="#333333" stroke-width="2" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        {%- endif -%}
+
+        {%- for part in paginate.parts -%}
+          <li>
+            {%- if part.is_link -%}
+              <a
+                href="{{ part.url }}{{ anchor }}"
+                class="pagination__item link max-[390px]:w-7 max-[390px]:w-7 max-[390px]:h-7 w-10 md:w-12 h-10 md:h-12 bg-greyTone/60 hover:bg-green text-blackTone hover:text-white duration-300 p-1 rounded-full flex items-center justify-center cursor-pointer inline-block"
+                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+              > <span class="font-Inter font-semibold max-[390px]:text-xs text-base md:text-xl">
+                {{- part.title -}} </span>
+              </a>
+            {%- else -%}
+              {%- if part.title == paginate.current_page -%}
+                <a
+                  role="link"
+                  aria-disabled="true"
+                  class="pagination__item pagination__item--current light max-[390px]:w-7 max-[390px]:h-7 w-10 md:w-12 h-10 md:h-12 bg-green text-white p-1 rounded-full flex items-center justify-center cursor-pointer inline-block"
+                  aria-current="page"
+                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+                > <span class="font-Inter font-semibold max-[390px]:text-xs text-base md:text-xl">
+                  {{- part.title -}} </span>
+                </a>
+              {%- else -%}
+                <span class="pagination__item font-Inter font-semibold max-[390px]:text-xs text-base md:text-xl">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+
+        {%- if paginate.next -%}
+          <li>
+            <a
+              href="{{ paginate.next.url }}{{ anchor }}"
+              class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce max-[390px]:w-7 max-[390px]:h-7 w-10 md:w-12 h-10 md:h-12 group bg-greyTone/60 hover:bg-green text-blackTone hover:text-white duration-300 p-1 rounded-full flex items-center justify-center cursor-pointer inline-block"
+              aria-label="{{ 'general.pagination.next' | t }}"
+            >
+              <span class="svg-wrapper">
+                <svg class="max-[390px]:w-3 w-4" width="32" height="23" viewBox="0 0 32 23" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <line class="stroke-blackTone group-hover:stroke-white duration-300" y1="10.5712"
+                      x2="30.5484" y2="10.5712" stroke="#333333" stroke-width="2" />
+                  <line class="stroke-blackTone group-hover:stroke-white duration-300" y1="-1"
+                      x2="15.7652" y2="-1"
+                      transform="matrix(0.707107 0.707107 0.707107 -0.707107 20.75 -0.00012207)"
+                      stroke="#333333" stroke-width="2" />
+                  <line class="stroke-blackTone group-hover:stroke-white duration-300" y1="-1"
+                      x2="16.3088" y2="-1"
+                      transform="matrix(-0.707107 0.707107 0.707107 0.707107 31.8977 11.1478)"
+                      stroke="#333333" stroke-width="2" />
+                </svg>
+              </span>
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+  </div>
+{%- endif -%}

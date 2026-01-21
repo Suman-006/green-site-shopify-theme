@@ -1,0 +1,135 @@
+<style>
+  .more_content {
+      display: none;
+  }
+  .read-more-btn {
+      color: #436030;
+      cursor: pointer;
+      text-decoration: underline;
+      border: none;
+      background: none;
+      padding: 0;
+      text-transform:uppercase;
+      font-weight:bold;
+      margin-top:1rem;
+  }
+</style>
+<script>
+  function toggleContent(button) {
+  var section = button.closest("section"); // Find the closest section
+  var moreContent = section.querySelector(".more_content"); // Find content within this section
+
+  if (moreContent.style.display === "none" || moreContent.style.display === "") {
+      moreContent.style.display = "block";
+      button.textContent = "Read Less";
+  } else {
+      moreContent.style.display = "none";
+      button.textContent = "Read More";
+  }
+}
+
+</script>
+
+<section class="container  {% unless section.settings.remove_top_spacing %} pt-14 md:pt-20{% endunless %}
+  {% unless section.settings.remove_bottom_spacing %} pb-14 md:pb-20{% endunless %}" id="{{ section.settings.title | replace: ' ', '_' }}">
+  <div class="grid lg:grid-cols-2 items-center gap-8 lg:gap-14">
+      <div class="{% if section.settings.swap_columns %}lg:order-last{% endif %}">
+          <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">{{ section.settings.title }}</h2>
+          <div class="font-Inter text-base md:text-lg font-normal pt-3">{{ section.settings.text }}</div>
+          {% if section.settings.morecontent != '' %}
+            <div class="font-Golos text-base md:text-lg font-normal pt-3 more_content">{{ section.settings.morecontent }}</div>
+            <button class="read-more-btn" onclick="toggleContent(this)">Read More</button>
+
+          {% endif %}
+          {% if section.settings.button_text != '' %}
+              <div class="flex justify-center">
+                <a
+                  href="{{ section.settings.button_link }}"
+                  class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max px-10 py-5 rounded-[30px]"
+                >
+                  <span class="font-Golos text-xl font-semibold leading-normal">
+                    {{- section.settings.button_text -}}
+                  </span>
+        
+                  <svg class="w-6" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <line class="group-hover:stroke-green duration-300" y1="9.1203" x2="26.7176" y2="9.1203" stroke="white"
+                      stroke-width="2" />
+                    <line class="group-hover:stroke-green duration-300" y1="-1" x2="13.7882" y2="-1"
+                      transform="matrix(0.707107 0.707107 0.707107 -0.707107 18.1479 6.10352e-05)" stroke="white"
+                      stroke-width="2" />
+                    <line class="group-hover:stroke-green duration-300" y1="-1" x2="14.2637" y2="-1"
+                      transform="matrix(-0.707107 0.707107 0.707107 0.707107 27.8977 9.74995)" stroke="white" stroke-width="2" />
+                  </svg>
+                </a>
+              </div>
+          {% endif %}
+      </div>
+      <div>
+          <img class="lg:max-w-[600px] lg:max-h-[410px] object-contain" loading="lazy" src="{{ section.settings.image | img_url:'large' }}" alt="{{ section.settings.image.alt }}" title="{{ section.settings.title }}" height="100%" width="100%">
+      </div>
+  </div>
+</section>
+
+{% schema %}
+{
+"name": "Left Right Section",
+"settings": [
+   {
+    "type": "checkbox",
+      "id": "remove_top_spacing",
+      "label": "Remove Top Spacing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_bottom_spacing",
+      "label": "Remove Bottom Spacing",
+      "default": false
+    },
+ {
+    "type": "text",
+    "id": "title",
+     "label": "Title"
+  },
+ 
+
+  {
+    "type": "richtext",
+    "id": "text",
+    "label": "Text"
+  },
+  {
+    "type": "richtext",
+    "id": "morecontent",
+    "label": "More Content"
+  },
+  {
+    "type": "text",
+    "id": "button_text",
+    "label": "Button Text"
+  },
+
+  {
+    "type": "url",
+    "id": "button_link",
+    "label": "Button Link"
+  },
+  {
+    "type": "image_picker",
+    "id": "image",
+    "label": "Image"
+  },
+  {
+    "type": "checkbox",
+    "id": "swap_columns",
+    "label": "Swap Columns",
+    "default": false
+  }
+],
+"presets": [
+  {
+    "name": "Left Right Section",
+  }
+]
+}
+{% endschema %}

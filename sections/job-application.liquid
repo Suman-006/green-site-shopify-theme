@@ -1,0 +1,773 @@
+<section class="border-t border-greyTone py-6 sm:py-10 lg:py-16">
+  <div class="container">
+    <div class="">
+      <div class="">
+        <div class="space-y-2 lg:space-y-6">
+          <h1 class="font-Inter font-semibold max-[320px]:text-xl text-center text-2xl xl:text-4xl text-black capitalize mb-10">
+            {{ section.settings.mainheading }}
+          </h1>
+          <div class="font-Inter font-medium text-base sm:text-xl text-black">
+            {{ section.settings.subheading }}
+          </div>
+          {%- form 'contact', enctype: 'multipart/form-data', id: 'ContactForm', class: 'contact_form_class' -%}
+            <h2 class="mb-5 text-2xl font-semibold">Contact Information</h2>
+            <div class="grid grid-cols-2 gap-8 mb-10">
+              <input type="hidden" name="contact[Contact_Information]" class="font-Inter font-medium text-2xl">
+              <input
+                required
+                type="text"
+                name="contact[first_name]"
+                placeholder="First name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                required
+                type="date"
+                name="contact[date]"
+                placeholder="Today's Date"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                required
+                type="text"
+                name="contact[about]"
+                placeholder="How did you hear about us?"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                required
+                type="text"
+                name="contact[street_address]"
+                placeholder="Street Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                required
+                type="text"
+                name="contact[city]"
+                placeholder="City"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                required
+                type="text"
+                name="contact[zip_code]"
+                placeholder="Zip Code"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <div class="">
+                <input
+                  autocomplete="email"
+                  type="email"
+                  id="ContactForm-email"
+                  class="bg-transparent w-full font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+                  name="contact[email]"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  aria-required="true"
+                  {% if form.errors contains 'email' %}
+                    aria-invalid="true"
+                    aria-describedby="ContactForm-email-error"
+                  {% endif %}
+                  placeholder="{{ 'templates.contact.form.email' | t }}"
+                >
+                {%- if form.errors contains 'email' -%}
+                  <small class="contact__field-error" id="ContactForm-email-error">
+                    <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                    <span class="form__message">
+                      <span class="svg-wrapper">
+                        {{- 'icon-error.svg' | inline_asset_content -}}
+                      </span>
+                      {{- form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email -}}
+                    </span>
+                  </small>
+                {%- endif -%}
+              </div>
+              <input
+                type="tel"
+                id="ContactForm-phone"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+                autocomplete="tel"
+                name="contact[{{ 'templates.contact.form.phone' | t }}]"
+                pattern="[0-9\-]*"
+                value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+                placeholder="{{ 'templates.contact.form.phone' | t }}"
+              >
+              <input
+                required
+                type="text"
+                name="contact[Citizen]"
+                placeholder="Are you a U.S. Citizen? (Yes/No)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[age]"
+                placeholder="Are you 18 years of age? (Yes/No)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[driving_record]"
+                placeholder="Do you have a clean driving record?"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <!-- Education (Minimal) -->
+            <div class="mt-6">
+              <h3 class="text-2xl font-semibold mb-5">Education</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-8 mb-10">
+              <select
+                required
+                name="contact[education_level]"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+                <option value="" disabled selected>Highest Level of Education</option>
+                <option>High School / GED</option>
+                <option>Diploma</option>
+                <option>Bachelor’s Degree</option>
+                <option>Master’s Degree</option>
+                <option>Trade / Vocational</option>
+                <option>Other</option>
+              </select>
+
+              <input
+                required
+                type="text"
+                name="contact[education_institution]"
+                placeholder="Institution Name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+
+              <input
+                type="text"
+                name="contact[education_degree]"
+                placeholder="Degree / Certification (Optional)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h2 class="mt-7 mb-5 text-3xl font-semibold">Personal References (not employers or your mom)</h2>
+            <h3 class="mb-5 text-2xl font-semibold">Personal Reference #1</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input
+                type="hidden"
+                name="contact[Personal References (not employers or your mom)]"
+                class="font-Inter font-medium text-3xl"
+              >
+              <input type="hidden" value="Personal Reference #1" class="font-Inter font-medium text-2xl">
+              <input
+                required
+                type="text"
+                name="contact[reference1_first_name]"
+                placeholder="First name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_last_name]"
+                placeholder="Last name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_occupation]"
+                placeholder="Occupation"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_phone]"
+                placeholder="Phone"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_street_address]"
+                placeholder="Street Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_city]"
+                placeholder="City"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference1_zip_code]"
+                placeholder="Zip Code"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Personal Reference #2</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Personal Reference #2]" class="font-Inter font-medium text-2xl">
+              <input
+                required
+                type="text"
+                name="contact[referenc2_first_name]"
+                placeholder="First name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_last_name]"
+                placeholder="Last name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_occupation]"
+                placeholder="Occupation"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_phone]"
+                placeholder="Phone"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_street_address]"
+                placeholder="Street Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_city]"
+                placeholder="City"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference2_zip_code]"
+                placeholder="Zip Code"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Personal Reference #3</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Personal Reference #3]" class="font-Inter font-medium text-2xl">
+              <input
+                required
+                type="text"
+                name="contact[referenc3_first_name]"
+                placeholder="First name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_last_name]"
+                placeholder="Last name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_occupation]"
+                placeholder="Occupation"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_phone]"
+                placeholder="Phone"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_street_address]"
+                placeholder="Street Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_city]"
+                placeholder="City"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[reference3_zip_code]"
+                placeholder="Zip Code"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Emergency Contact</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Emergency Contact]" class="font-Inter font-medium text-2xl">
+              <input
+                required
+                type="text"
+                name="contact[emergency_first_name]"
+                placeholder="First name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[emergency_last_name]"
+                placeholder="Last name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[Emergency_relationship]"
+                placeholder="Relationship"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[Emergency_phone]"
+                placeholder="Phone"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h2 class="mt-7 mb-5 text-3xl font-semibold">Work History</h2>
+            <h3 class="mb-5 text-2xl font-semibold">Work History #1</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Work History]">
+              <input type="hidden" value="Work History #1">
+              <input
+                required
+                type="text"
+                name="contact[work1_employer]"
+                placeholder="Employer"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_address]"
+                placeholder="Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_supervisor]"
+                placeholder="Supervisor's Name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_phone]"
+                placeholder="Phone number"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_call]"
+                placeholder="Can we call them? (Yes/No)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_job_title]"
+                placeholder="Your Job Title"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_employer_from]"
+                placeholder="Employed From"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_employer_to]"
+                placeholder="Employed To"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_starting_salary]"
+                placeholder="Starting Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_duties]"
+                placeholder="Duties"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_salary]"
+                placeholder="Ending Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work1_leave]"
+                placeholder="Why did you leave?"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Work History #2</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Work History #2]">
+              <input
+                required
+                type="text"
+                name="contact[work2_employer]"
+                placeholder="Employer"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_address]"
+                placeholder="Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_supervisor]"
+                placeholder="Supervisor's Name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_phone]"
+                placeholder="Phone number"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_call]"
+                placeholder="Can we call them? (Yes/No)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_job_title]"
+                placeholder="Your Job Title"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_employer_from]"
+                placeholder="Employed From"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_employer_to]"
+                placeholder="Employed To"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_starting_salary]"
+                placeholder="Starting Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_duties]"
+                placeholder="Duties"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_salary]"
+                placeholder="Ending Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work2_leave]"
+                placeholder="Why did you leave?"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Work History #3</h3>
+            <div class="grid grid-cols-2 gap-8">
+              <input type="hidden" name="contact[Work History #3]">
+              <input
+                required
+                type="text"
+                name="contact[work3_employer]"
+                placeholder="Employer"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_address]"
+                placeholder="Address"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_supervisor]"
+                placeholder="Supervisor's Name"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_phone]"
+                placeholder="Phone number"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_call]"
+                placeholder="Can we call them? (Yes/No)"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_job_title]"
+                placeholder="Your Job Title"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_employer_from]"
+                placeholder="Employed From"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_employer_to]"
+                placeholder="Employed To"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_starting_salary]"
+                placeholder="Starting Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_duties]"
+                placeholder="Duties"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_salary]"
+                placeholder="Ending Salary"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="text"
+                name="contact[work3_leave]"
+                placeholder="Why did you leave?"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Upload Resume (Optional)</h3>
+
+            <input type="hidden" name="contact[Resume]">
+            <p>Please attach your resume when submitting this application (Max 10MB, Word or PDF).</p>
+
+            <input
+              required
+              type="file"
+              accept=".pdf, .doc, .docx"
+              name="contact[resume]"
+              placeholder="Resume"
+              class="mt-5 bg-transparent font-Inter w-full font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+            >
+            <h3 class="mt-7 mb-5 text-2xl font-semibold">Acknowledge</h3>
+            <p>
+              I hereby affirm that the information provided on this application is true to the best of my knowledge<br>
+              I understand that employment can be terminated, with or without cause, at any time at the discretion of
+              either the company or myself<br>
+              I authorize persons, schools, employers named in this application to provide any relevant information that
+              may be required to arrive at an employment
+            </p>
+            <div class="grid grid-cols-2 gap-8 mt-4">
+              <input type="hidden" name="contact[Acknowledge]">
+              <input
+                required
+                type="text"
+                name="contact[signature]"
+                placeholder="Signature"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+              <input
+                required
+                type="date"
+                name="contact[acknowledge_Date]"
+                placeholder="Today's Date"
+                class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black"
+              >
+            </div>
+
+            {%- if form.posted_successfully? -%}
+              <h2
+                class="col-span-2 mt-7 form-status form-status-list form__message text-black font-Golos text-md flex gap-2 outline-none shadow-none border-none"
+                tabindex="-1"
+                autofocus
+              >
+                {{- 'icon-success.svg' | inline_asset_content -}}
+                {{ 'templates.contact.form.post_success' | t }}
+              </h2>
+            {%- elsif form.errors -%}
+              <div class="col-span-2 form__message">
+                <h2
+                  class="form-status form-status-list form__message text-black font-Golos text-md flex gap-2 outline-none shadow-none border-none"
+                  role="alert"
+                  tabindex="-1"
+                  autofocus
+                >
+                  {{- 'icon-error.svg' | inline_asset_content -}}
+                  {{ 'templates.contact.form.error_heading' | t }}
+                </h2>
+
+                <ul
+                  class="col-span-2 form-status-list caption-large text-black font-Golos text-md pt-2 pl-[20px] md:pl-[40px]"
+                  role="list"
+                >
+                  <li>
+                    <a href="#ContactForm-email" class="link" title="Error Message">
+                      {{ form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email }}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            {%- endif -%}
+            <button
+              type="submit"
+              class="mt-10 bg-green hover:bg-transparent duration-300  border border-green group text-white hover:text-green flex items-center gap-4 w-max p-2 px-6 md:p-4 md:px-14"
+            >
+              <span class="font-Golos text-base md:text-xl font-semibold leading-normal capitalize"> submit </span>
+            </button>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Job Application",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "mainheading",
+      "default": "Contact Us",
+      "label": "Main Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "subheading",
+      "default": "Got Questions or Comments? Reach Out and We're Here to Help!",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Contact Information",
+      "label": "t:sections.contact-form.settings.title.label"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "default": "45 main street, green park, usa",
+      "label": "Address"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "default": "+(724) 7676",
+      "label": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "default": "dev@gmail.com",
+      "label": "Email"
+    },
+    {
+      "type": "text",
+      "id": "web",
+      "default": "#",
+      "label": "Website"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Job Application"
+    }
+  ]
+}
+{% endschema %}

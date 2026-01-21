@@ -1,0 +1,131 @@
+{% comment %}
+  Renders a product card
+{% endcomment %}
+
+{%- if card_product and card_product != empty -%}
+  <div class="border-2 border-greyTone p-4 sm:py-6 lg:py-8 flex flex-col items-center justify-between gap-2 sm:gap-6 h-full">
+    <a href="{{ card_product.url }}">
+      {%- if card_product.featured_media -%}
+        <img
+          srcset="
+            {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+            {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+            {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+          "
+          src="{{ card_product.featured_media | image_url: width: 533 }}"
+          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 130 | divided_by: 4 }}px, (min-width: 990px) calc((100vw - 130px) / 4), (min-width: 750px) calc((100vw - 120px) / 3), calc((100vw - 35px) / 2)"
+          alt="{{ card_product.featured_media.alt | escape }}"
+          class="md:max-w-[300px] aspect-square object-contain"
+          {% unless lazy_load == false %}
+            loading="lazy"
+          {% endunless %}
+          width="{{ card_product.featured_media.width }}"
+          height="{{ card_product.featured_media.height }}"
+        >
+      {%- endif -%}
+    </a>
+    <div>
+    <h3 class="max-[420px]:text-sm text-base md:text-xl font-semibold font-Golos text-blackTone pb-3">
+      <a href="{{ card_product.url }}">
+        {{ card_product.title | escape }}
+      </a>
+    </h3>
+    <a href="{{ card_product.url }}">
+      <!-- Display Product Price and Compare-at Price -->
+      <p class="font-Golos text-blackTone text-sm md:text-lg">
+        {%- if card_product.variants.size > 1 -%}
+          <span>
+            {{ card_product.price | money }} - {{ card_product.variants.last.price | money }}
+          </span>
+        {%- else -%}
+          <span>
+            {{ card_product.price | money }}
+            {%- if card_product.selected_or_first_available_variant.compare_at_price -%}
+              <span class="line-through text-red-500">
+                {{ card_product.selected_or_first_available_variant.compare_at_price | money }}
+              </span>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+      </p>
+    </a>
+    </div>
+    {%- if template contains 'collection' or template contains 'product' -%}
+      {%- if card_product.variants.size > 1 or qty_rules -%}
+
+        <a href="{{ card_product.url }}" class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max md:px-10 md:py-5 px-4 py-2 rounded-[30px]">
+          <span class="font-Golos text-sm lg:text-2xl font-semibold leading-normal uppercase">Choose options</span>
+          <svg class="md:w-6 w-4" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line class="group-hover:stroke-green duration-300" y1="9.1203" x2="26.7176" y2="9.1203" stroke="white"
+                stroke-width="2" />
+              <line class="group-hover:stroke-green duration-300" y1="-1" x2="13.7882" y2="-1"
+                transform="matrix(0.707107 0.707107 0.707107 -0.707107 18.1479 6.10352e-05)" stroke="white"
+                stroke-width="2" />
+              <line class="group-hover:stroke-green duration-300" y1="-1" x2="14.2637" y2="-1"
+                transform="matrix(-0.707107 0.707107 0.707107 0.707107 27.8977 9.74995)" stroke="white"
+                stroke-width="2" />
+            </svg>
+        </a>
+
+      {%- else -%}
+        <product-form data-section-id="{{ section.id }}">
+          {%- form 'product',
+            card_product,
+            id: product_form_id,
+            class: 'form',
+            novalidate: 'novalidate',
+            data-type: 'add-to-cart-form'
+          -%}
+            <input
+              type="hidden"
+              name="id"
+              value="{{ card_product.selected_or_first_available_variant.id }}"
+              class="product-variant-id"
+              {% if card_product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+            <button
+              id="{{ product_form_id }}-submit"
+              type="submit"
+              name="add"
+              class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max md:px-10 md:py-5 px-4 py-2 rounded-[30px] quick-add__submit button button--full-width button--secondary{% if horizontal_quick_add %} card--horizontal__quick-add{% endif %}"
+              aria-haspopup="dialog"
+              aria-labelledby="{{ product_form_id }}-submit title-{{ section_id }}-{{ card_product.id }}"
+              aria-live="polite"
+              data-sold-out-message="true"
+              {% if card_product.selected_or_first_available_variant.available == false %}
+                disabled
+              {% endif %}
+            >
+              <span class="font-Golos text-sm lg:text-2xl font-semibold leading-normal uppercase">
+                {%- if card_product.selected_or_first_available_variant.available -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
+              </span>
+              <span class="sold-out-message hidden font-Golos text-sm lg:text-2xl font-semibold leading-normal uppercase">
+                {{ 'products.product.sold_out' | t }}
+              </span>
+              <svg class="md:w-6 w-4" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line class="group-hover:stroke-green duration-300" y1="9.1203" x2="26.7176" y2="9.1203" stroke="white"
+                  stroke-width="2" />
+                <line class="group-hover:stroke-green duration-300" y1="-1" x2="13.7882" y2="-1"
+                  transform="matrix(0.707107 0.707107 0.707107 -0.707107 18.1479 6.10352e-05)" stroke="white"
+                  stroke-width="2" />
+                <line class="group-hover:stroke-green duration-300" y1="-1" x2="14.2637" y2="-1"
+                  transform="matrix(-0.707107 0.707107 0.707107 0.707107 27.8977 9.74995)" stroke="white"
+                  stroke-width="2" />
+              </svg>
+            </button>
+          {%- endform -%}
+        </product-form>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

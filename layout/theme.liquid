@@ -1,0 +1,89 @@
+<!doctype html>
+  <html class="js" lang="{{ request.locale.iso_code }}">
+    <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <meta name="theme-color" content="">
+      <link rel="canonical" href="{{ canonical_url }}">
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <!--  -->
+      <script src="{{ 'local-tailwind.js' | asset_url }}"></script>
+      <script src="{{ 'tailwind.config.js' | asset_url }}"></script>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet"
+      >
+      {%- if settings.favicon != blank -%}
+        <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      {%- endif -%}
+  
+      {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+        <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+      {%- endunless -%}
+  
+      <title>
+        {{ page_title }}
+        {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+        {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      </title>
+  
+      {% if page_description %}
+        <meta name="description" content="{{ page_description | escape }}">
+      {% endif %}
+  
+      {% render 'meta-tags' %}
+  
+      <script src="{{ 'global.js' | asset_url }}" defer="defer"></script>
+  
+      {{ content_for_header }}
+  
+      {{ 'base.css' | asset_url | stylesheet_tag }}
+      {{ 'slick.css' | asset_url | stylesheet_tag }}
+    </head>
+  
+    <body class="{% if template %}template-{{ template }}{% endif %} {% if page %}page-{{ page.handle }}{% endif %}">
+      <!--
+        <a class="skip-to-content-link button visually-hidden" href="#MainContent">
+          {{ 'accessibility.skip_to_text' | t }}
+        </a>
+      -->
+      {% if settings.cart_type == "drawer" %}
+        {%- section 'slide-cart' -%}
+      {% endif %}
+      {% sections 'header-group' %}
+      <main id="MainContent" class="password-main">
+        {{ content_for_layout }}
+      </main>
+  
+      {% sections 'footer-group' %}
+  
+      <ul hidden>
+        <li id="a11y-new-window-message">{{ 'accessibility.link_messages.new_window' | t }}</li>
+      </ul>
+
+
+      {% comment %} Variant Popup {% endcomment %}
+      <script src="{{ 'variant-popup.js' | asset_url }}" defer="defer"></script>
+      {% comment %} Variant Popup {% endcomment %}
+
+
+      <script src="{{ 'jquery-3.7.1.min.js' | asset_url }}" defer="defer"></script>
+      <script src="{{ 'cart-drawer.js' | asset_url }}" defer="defer"></script>
+      {% unless template contains 'blog' %}
+        <script src="{{ 'slick.min.js' | asset_url }}" defer="defer"></script>
+      {% endunless %}
+      <script src="{{ 'main.js' | asset_url }}" defer="defer"></script>
+  
+      {% if template == 'collection' or template == 'product' %}
+        <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
+      {% endif %}
+
+    
+    
+      
+    </body>
+  </html>
+  

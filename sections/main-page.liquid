@@ -1,0 +1,17 @@
+<div class="page-width">
+  <div class="container px-3 py-20">
+  <h1 class="main-page-title font-Golos font-semibold !text-xl md:!text-2xl uppercase text-center pb-5">
+    {{ page.title | escape }}
+  </h1>
+  <div class="font-Inter text-lg">
+    {{ page.content }}
+  </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Section name",
+    "settings": []
+  }
+{% endschema %}

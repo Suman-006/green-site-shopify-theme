@@ -1,0 +1,94 @@
+<section class="grid md:grid-cols-3 pb-14 md:pb-20">
+  {% for block in section.blocks %}
+  {% if block.type == 'left_image_block' %}
+  <div class="bg-yellowTone2 p-6 sm:p-9 lg:p-14 flex items-center justify-center">
+    {% if block.settings.left_image != blank %}
+    <img class="max-lg:max-w-1/2 max-lg:max-h-60 max-lg:w-40 max-h-96" src="{{ block.settings.left_image | image_url }}" width="285" height="384" loading="lazy"
+      alt="{{ block.settings.left_image.alt | default:'product front' }}" title="{{ block.settings.left_image.alt | default:'Product Front' }}">
+    {% endif %}
+  </div>
+  {% elsif block.type == 'promotional_block' %}
+  <div
+    class="bg-greenTone2 text-center flex flex-col gap-3 lg:gap-6 items-center justify-center xl:p-20 lg:p-10 py-20 px-4 text-white">
+    <h3 class="font-Golos font-bold text-2xl lg:text-3xl xl:text-5xl">{{ block.settings.title }}</h3>
+    <p class="font-Inter font-medium text-base sm:text-xl">{{ block.settings.subtitle }}</p>
+    <a href="{{ block.settings.button_url }}"
+      class="bg-white hover:bg-transparent duration-300 border border-white group text-blackTone hover:text-white flex items-center gap-4 w-max text-blackTone px-6 md:px-10 md:py-4 py-2 rounded-[30px] capitalize">
+      <span class="font-Golos text-sm md:text-xl font-semibold">{{ block.settings.button_txt }}</span>
+    </a>
+  </div>
+  {% elsif block.type == 'right_image_block' %}
+  <div class="bg-yellowTone2 p-6 sm:p-9 lg:p-14 flex items-center justify-center">
+    {% if block.settings.right_image != blank %}
+    <img class="max-lg:max-w-1/2 max-lg:max-h-60 max-lg:w-40 max-h-96" src="{{ block.settings.right_image | image_url }}" width="285" height="384" loading="lazy"
+      alt="{{ block.settings.right_image.alt | default:'Product Back' }}" title="{{ block.settings.right_image.alt | default:'Product Back' }}">
+    {% endif %}
+  </div>
+  {% endif %}
+  {% endfor %}
+</section>
+
+{% schema %}
+{
+  "name": "Promotional Banner",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "promotional_block",
+      "name": "Promotional Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Quality Whole Oat Flour"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "UP TO 30% OFF"
+        },
+         {
+          "type": "text",
+          "id": "button_txt",
+          "label": "Button Text",
+          "default": "shop now"
+        },
+          {
+          "type": "url",
+          "id": "button_url",
+          "label": "Button Link"
+        }
+      ]
+    },
+   {
+      "type": "left_image_block",
+      "name": "Left Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "left_image",
+          "label": "Left Image"
+        }
+      ]
+    },
+     {
+      "type": "right_image_block",
+      "name": "Right Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "right_image",
+          "label": "Right Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Promotional Banner",
+    }
+  ]
+}
+{% endschema %}

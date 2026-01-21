@@ -1,0 +1,108 @@
+<section class="py-14 md:py-20">
+    <div class="container">
+        <h1 class="font-Inter font-semibold max-[320px]:text-xl text-2xl md:text-3xl xl:text-4xl text-black uppercase text-center">
+            {{ section.settings.mainheading }}
+        </h1>
+        {%- form 'contact', id: 'ContactForm', class: 'contact_form_class' -%}
+            <div class="pt-6">
+                <h2 class="font-Inter font-semibold max-[320px]:text-lg text-2xl text-black pt-4 lg:pt-8 pb-3">Business Information</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" name="contact[business_name]" placeholder="Business Name"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="text" name="contact[contact_person]" placeholder="Contact Person"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 pt-6">
+                    <input type="tel" id="ContactForm-phone" autocomplete="tel"
+                        name="contact[phone_number]"
+                        pattern="[0-9\-]*" placeholder="Phone Number"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                    <input autocomplete="email" type="email" id="ContactForm-email" name="contact[email]"
+                            spellcheck="false" autocapitalize="off" placeholder="Email Address"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="url" name="contact[website]" placeholder="Website"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                </div>
+
+                <h2 class="font-Inter font-semibold max-[320px]:text-lg text-2xl text-black pt-8 pb-3">Billing Address</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" name="contact[billing_address]" placeholder="Business Address"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="text" name="contact[billing_city]" placeholder="City"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="text" name="contact[billing_state]" placeholder="State"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="number" name="contact[billing_zip]" placeholder="Zip"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                </div>
+
+                <h2 class="font-Inter font-semibold max-[320px]:text-lg text-2xl text-black pt-8 pb-3">Shipping Information if different than the above</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" name="contact[shipping_address]" placeholder="Shipping Address"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                    <input type="text" name="contact[shipping_city]" placeholder="City"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                    <input type="text" name="contact[shipping_state]" placeholder="State"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                    <input type="number" name="contact[shipping_zip]" placeholder="Zip"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                </div>
+
+                <h2 class="font-Inter font-semibold max-[320px]:text-lg text-2xl text-black pt-8 pb-3">Business Details</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <select class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" name="contact[business_type]" required>
+                        <option value="">-- Select --</option>
+                        <option value="Distributor">Distributor</option>
+                        <option value="Retailer">Retailer</option>
+                        <option value="Online Store">Online Store</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <input type="text" name="contact[tax_id]" placeholder="Tax ID or Resale Certificate #"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="number" min="0" name="contact[year_in_business]" placeholder="Years in Business"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                    <input type="text" name="contact[monthly_volume]" placeholder="Estimated Monthly Order Volume"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full">
+                </div>
+                <h2 class="font-Inter font-semibold max-[320px]:text-lg text-2xl text-black pt-8 pb-3">Agreement</h2>
+                <p class="font-Inter text-base text-black pb-4"> I certify that the above information is true and that I am authorized to act on behalf of this company.</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" name="contact[signature]" placeholder="Signature"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                    <input type="date" name="contact[date]" placeholder="Date"
+                        class="bg-transparent font-Inter font-medium text-sm sm:text-base text-black placeholder:capitalize placeholder:text-lightGray border border-greyTone p-3 focus:outline-0 focus:border-black w-full" required>
+                </div>
+                <div class="grid justify-center pt-8">
+                    <button type="submit"
+                        class="bg-black hover:bg-transparent duration-300 border border-black group text-white hover:text-black flex items-center gap-4 w-max p-2 px-6 md:p-4 md:px-14">
+                        <span class="font-Golos text-base md:text-xl font-semibold leading-normal capitalize">
+                            submit
+                        </span>
+                    </button>
+                </div>
+            </div>
+        {%- endform -%}
+    </div>
+</section>
+
+{% schema %}
+{
+"name": "Wholesale Registration",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "mainheading",
+            "default": "Wholesale Registration",
+            "label": "Main Heading"
+        },
+    ],
+    "presets": [
+        {
+        "name": "Wholesale Registration Form"
+        }
+    ]
+}
+{% endschema %}

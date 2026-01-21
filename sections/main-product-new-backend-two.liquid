@@ -1,0 +1,1380 @@
+<style>
+    .slick-prod-prev{
+      position: absolute;
+      top: 50%;
+      left: 0;
+  transform: translate(0%, -50%);
+      text-align: center;
+    }
+    .slick-prod-next{
+        position: absolute;
+      top: 50%;
+      right: 0;
+  transform: translate(0%, -50%);
+      text-align: center;
+    }
+  .productslider-nav .slick-track{
+    width:100% !important;
+  }
+  .productslider-nav .slick-slide{
+    width:48% !important;
+  }
+  .you-might-like .slick-track{
+    display:flex;
+  }
+  .you-might-like .slick-slide{
+    height:inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+</style>
+<!-- old template -->
+
+<!-- end old template -->
+<!-- sticky bar -->
+<!-- Sticky Header -->
+<div itemscope itemtype="http://schema.org/Product">
+  <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
+  <meta itemprop="image" content="{{ product.featured_image.src | img_url: 'grande' }}">
+<div id="stickyHeader" class="hidden xl:fixed top-0 z-50 bg-white shadow-md transition-all duration-300 w-full">
+  <div class="container">
+  <div class="flex items-center justify-between px-4 py-3">
+    <!-- Left -->
+    <div class="flex items-center space-x-4">
+      <img src="https://tizsqem8cxsjxd6n-72521973986.shopifypreview.com/cdn/shop/files/TeffFlourIvory4lbs10x12x4.5.jpg?v=1746702053" alt="Product" class="w-12 h-12 object-contain" />
+      <div>
+        <h2 class="font-semibold text-xl font-Inter capitalize">{{ product.title }}</h2>
+      </div>
+    </div>
+
+    <!-- Right -->
+    <div class="flex items-center space-x-4">
+       <p class="font-Golos">
+ <span class="text-xl font-semibold">               {%- if product.variants.size > 1 -%}
+<span class="font-Golos text-2xl text-green font-bold VariantPriceContainer" id="">
+    <span class="">
+        {{ product.price | money }} 
+    </span>
+
+    {% for variant in product.variants %}
+    <span class="hidden" data-id="{{ variant.id }}">
+        {{ variant.price | money }}
+    </span>
+    {% endfor %}
+</span>
+{%- else -%}
+<span class="font-Golos text-2xl text-green font-bold">
+    {%- if product.selected_or_first_available_variant.compare_at_price -%}
+    <span class="line-through">
+        {{ product.selected_or_first_available_variant.compare_at_price | money }}
+    </span>
+    {%- endif -%}
+    <span class="">
+        {{ product.price | money }}
+    </span>
+</span>
+{%- endif -%}/Bag</span> 
+          </p>   
+    <div class="flex mt-3">
+          <form  action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm{{ product.selected_or_first_available_variant.id }}" class="form-vertical">
+             {% if product.variants.size > 1 %}
+            <input type="hidden" name="id" class="selectedVariantId" value="">
+             {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endif %}
+            <div class="flex">
+               <div class="font-Inter text-xl p-2 px-0 border border-gray-300 content-center rounded-l-md" id="quantity_area">
+          <input type="text" name="quantity" id="quantity" min="1" value="1"
+            class="[&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none max-w-10 px-1 text-center  focus:outline-0">
+          <div
+            class="hidden max-sm:text-sm text-xl font-Inter font-semibold text-blackTone leading-normal grid text-center max-w-10">
+            <button type="button" id="increaseQuantity"
+              class="px-3 border border-l-0 border-lightGray inline-block w-full focus:outline-0">
+              +
+            </button>
+            <button type="button" id="decreaseQuantity"
+              class="px-3 border border-l-0 border-t-0 border-lightGray inline-block w-full focus:outline-0">
+              -
+            </button>
+          </div>
+        </div>
+
+
+        <button type="submit" name="add" id=""
+          class="AddToCart ml-[-2px] rounded-sm bg-green hover:bg-transparent duration-300 border border-green text-white hover:text-green text-center px-2 py-1"">
+          <span id="AddToCartText" class="font-Golos text-base font-semibold leading-normal">{{
+            'products.product.add_to_cart' | t }}</span>
+        </button>
+            </div>
+          </form>
+    </div>
+         
+      <button class="text-gray-400 hover:text-green font-black text-2xl close-sticky">✕</button>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="border-t border-gray-200 bg-white px-4 py-2 text-sm flex space-x-6">
+    <a href="#detail" class="hover:underline text-base font-Inter">Details</a>
+    <a href="#resource" class="hover:underline text-base font-Inter">Resources & Downloads</a>
+    <a href="#specification" class="hover:underline text-base font-Inter">Specifications & Dimensions</a>
+    <a href="#" class="hover:underline text-base font-Inter">Questions & Answers</a>
+    <a href="#" class="hover:underline text-base font-Inter">Reviews <span class="text-sm">(53)</span></a>
+    <div class="ml-auto text-base hover:text-green cursor-pointer grow text-right font-Inter back-to-top">Back To Top ↑</div>
+  </div>
+  </div>
+</div>
+
+<!-- end sticky bar -->
+<div class="container">
+  <h1 class="font-Golos font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-blackTone uppercase leading-normal">
+    {{ product.title }}
+  </h1>
+  <div class="xl:flex gap-7 mt-5">
+    <div class="xl:w-[65%]">
+      <div class="md:grid grid-cols-2 gap-5 xl:block">
+      <div class="bg-white  border border-gray-100 rounded-lg shadow p-5">
+        <div class="space-y-4 sm:space-y-6 xl:space-y-8 md:grid grid-cols-4 mb-4 md:mb-0">
+          <div class="md:col-span-3">
+            <div class="productslider-for">
+            {% for image in product.images %}
+                <a
+                  href="{{ image.src | img_url: 'master' }}"
+                  id="zoom1"
+                  data-zoom-id="zoom1"
+                  class="MagicZoomPlus"
+                  target="_blank"
+                  title="Zoom image"
+                >
+                  <img
+                    src="{{ image.src | img_url: 'master' }}"
+                    class="w-full h-full object-contain max-h-[240px] md:max-h-[320px]"
+                    alt="{{ image.alt | escape }}"
+                    title="{{ image.alt | escape }}"
+                    height="100%"
+                    width="100%"
+                    id="productImage"
+                  >
+                </a>
+              {% endfor %}
+
+            </div>
+          </div>
+          <div class="relative">
+            <div class="productslider-nav">
+              {% for image in product.images %}
+                <div class="border border-blackTone p-3">
+                  <img
+                    src="{{ image.src | img_url: 'master' }}"
+                    alt="{{ image.alt | escape }}"
+                    title="{{ image.alt | escape }}"
+                    class="w-full h-full object-contain"
+                    height="100%"
+                    width="100%"
+                  >
+                </div>
+              {% endfor %}
+            </div>
+                <button class="product-prev bg-green p-2 px-3 absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2">
+              <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line y1="-1" x2="7.93996" y2="-1" transform="matrix(-0.581238 0.813733 0.813733 0.581238 6.61523 2)"
+                  stroke="white" stroke-width="2" />
+                <line y1="-1" x2="7.75335" y2="-1" transform="matrix(0.595228 0.803557 0.803557 -0.595228 2 6.39954)"
+                  stroke="white" stroke-width="2" />
+              </svg>
+            </button>
+            <button class="product-next bg-green p-2 px-3 absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2">
+              <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="0.813733" y1="1.41876" x2="5.42874" y2="7.87977" stroke="white" stroke-width="2" />
+                <line x1="5.41879" y1="6.99476" x2="0.803783" y2="13.225" stroke="white" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="flex gap-5 justify-end hidden">
+          <button
+            type="button"
+            class="font-Golos flex gap-1 cursor-pointer items-center text-center bg-transparent border border-1 border-black rounded-md px-2 py-1"
+            aria-expanded="false"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M10 3V5H5V19H19V14H21V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V4C3 3.44772 3.44772 3 4 3H10ZM17.5858 5H13V3H21V11H19V6.41421L12 13.4142L10.5858 12L17.5858 5Z"></path>
+            </svg>
+            Share
+          </button>
+          <button
+            class="font-Golos flex gap-1 cursor-pointer items-center text-center rounded-md px-3 py-1 bg-green text-white"
+            data-testid="askButton"
+            type="button"
+          >
+            Ask a Question
+          </button>
+        </div>
+      </div>
+         <form action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm" class="form-vertical xl:hidden">
+      <div class="">
+      <!-- add to cart area -->
+      <div class="bg-white border border-gray-100 rounded-lg shadow p-4 pt-5 space-y-4">
+        <div>
+          <div class="px-4 py-1 bg-lightYellow font-Inter font-medium w-max -ml-7" style="transform: skewX(-20deg) skewY(0);">
+            Quantity Discounts
+          </div>
+          <p class="font-Golos pt-3"> Regularly: </p>
+          <p class="font-Golos">
+ <span class="text-xl font-semibold">   {%- if product.variants.size > 1 -%}
+<span class="text-4xl text-green font-bold my-3 inline-block VariantPriceContainer" id="">
+    <span class="">
+        {{ product.price | money }} 
+    </span>
+
+    {% for variant in product.variants %}
+    <span class="hidden" data-id="{{ variant.id }}">
+        {{ variant.price | money }}
+    </span>
+    {% endfor %}
+</span>
+{%- else -%}
+<span class="text-4xl text-green font-bold my-3 inline-block">
+    {%- if product.selected_or_first_available_variant.compare_at_price -%}
+    <span class="line-through">
+        {{ product.selected_or_first_available_variant.compare_at_price | money }}
+    </span>
+    {%- endif -%}
+    <span class="">
+        {{ product.price | money }}
+    </span>
+</span>
+{%- endif -%}/Bag</span> 
+          </p>
+        </div>
+      
+           {% if product.variants.size > 1 %}
+             
+                <div class="variant-select-wrapper flex gap-2">
+             
+                  {% for option in product.options %}
+                    <div class="option-group w-full font-Golos">
+                      <label for="optionSelect{{ forloop.index }}" class="block font-semibold mb-2">{{ option }}</label>
+                      <select
+                        id="optionSelect{{ forloop.index }}"
+                        class="attribute-select border border-lightGray p-4 w-full outline-0 variant-selector"
+                        data-option-index="{{ forloop.index0 }}"
+                      >
+                        {% assign option_index = forloop.index0 %}
+                        {% for value in product.options_with_values[option_index].values %}
+                          <option value="{{ value }}">{{ value }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  {% endfor %}
+                </div>
+                <input type="hidden" name="id" class="selectedVariantId" value="">
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endif %}
+        <!-- add to cart button -->
+        <div class="flex">
+          <div class="font-Inter text-xl p-2 px-0 border border-gray-300 content-center rounded-l-md" id="quantity_area">
+            <input
+              type="text"
+              name="quantity"
+              id="quantity"
+              min="1"
+              value="1"
+              class="max-w-16 px-1 text-center focus:outline-0"
+            >
+              <div
+                                        class="hidden max-sm:text-sm text-xl font-Inter font-semibold text-blackTone leading-normal grid text-center max-w-10">
+                                        <button type="button" id="increaseQuantity"
+                                            class="px-3 border border-l-0 border-lightGray inline-block w-full focus:outline-0">
+                                            +
+                                        </button>
+                                        <button type="button" id="decreaseQuantity"
+                                            class="px-3 border border-l-0 border-t-0 border-lightGray inline-block w-full focus:outline-0">
+                                            -
+                                        </button>
+                                    </div>
+          </div>
+          
+       
+          <button type="submit" name="add" id=""
+                                    class="AddToCart ml-[-2px] rounded-md w-full bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green text-center px-10 py-5">
+                                    <span id="AddToCartText" class="font-Golos text-xl font-semibold leading-normal">{{ 'products.product.add_to_cart' | t }}</span>
+                                </button>
+        </div>
+      </div>
+              <div id="OutOfStockMessage"
+                                class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                                This product is out of stock.
+                            </div>
+
+                            <div id="AvailabilityMessage"
+                                class="hidden text-redTone font-Golos text-sm font-semibold mt-2">
+                                <!-- Availability message will be inserted here -->
+                            </div>
+
+                            <div id="StockWarningMessage"
+                                class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                                <!-- Stock message will be updated dynamically -->
+                            </div>
+        </div>
+        </form>
+      </div>
+      <!-- you might like -->
+      <div class="mt-5">
+        <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">Items You Might Like</h2>
+        <div class="bg-white  border border-gray-100 rounded-lg shadow mt-5 px-5 relative">
+         <div class="you-might-like">
+  {% assign current_product_id = product.id %}
+  {% for related_product in product.collections.first.products %}
+    {% unless related_product.id == current_product_id %}
+      <div class="md:border-r border-gray p-5">
+        <div class="flex gap-2 pb-5 relative">
+          <img
+            src="{{ related_product.featured_image | img_url: 'medium' }}"
+            alt="{{ related_product.title }}"
+            width="80"
+            height="80"
+            class="object-contain"
+          >
+          <div>
+            <h3 class="font-Golos font-semibold text-[15px] text-blackTone">
+              {{ related_product.title }}
+            </h3>
+            <p class="font-Inter text-redTone font-bold text-base">
+              {{ related_product.price | money }}
+              {% if related_product.unit_price_measurement %}
+                <span class="text-lightGray/70 text-xs">
+                  /{{ related_product.unit_price_measurement.reference_unit }}
+                </span>
+              {% endif %}
+            </p>
+          </div>
+        </div>
+        <div>
+        <hr>
+        <div class="flex mt-3">
+          <form  action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm{{ related_product.selected_or_first_available_variant.id }}" class="form-vertical">
+            <input type="hidden" name="id" value="{{ related_product.variants.first.id }}">
+            <div class="flex">
+              <input type="number" name="quantity" min="1" value="1" class="[&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none max-w-7 px-1 text-center border border-gray-300 rounded-l-sm focus:outline-0">
+              <button type="submit" name="add" id="AddToCart-{{ product.selected_or_first_available_variant.id }}" class="ml-[-2px] rounded-sm bg-green hover:bg-transparent duration-300 border border-green text-white hover:text-green text-center px-2 py-1">
+                <span id="AddToCartText" class="font-Inter text-sm leading-normal">Add To Cart</span>
+              </button>
+            </div>
+          </form>
+        </div>
+        </div>
+      </div>
+    {% endunless %}
+  {% endfor %}
+</div>
+
+          <div class="">
+            <button
+              class="slick-prod-prev md:bg-white md:shadow-xs h-full md:border md:border-1 gray-100 md:rounded-lg"
+              title="slick-prod-prev"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="40"
+                height="40"
+                fill="rgba(134,173,62,1)"
+              >
+                <path d="M10.8284 12.0007L15.7782 16.9504L14.364 18.3646L8 12.0007L14.364 5.63672L15.7782 7.05093L10.8284 12.0007Z"></path>
+              </svg>
+            </button>
+            <button
+              class="slick-prod-next md:bg-white md:shadow-xs h-full md:border md:border-1 gray-100 md:rounded-lg"
+              title="slick-prod-next"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                width="40"
+                height="40"
+                fill="rgba(134,173,62,1)"
+              >
+                <path d="M13.1717 12.0007L8.22192 7.05093L9.63614 5.63672L16.0001 12.0007L9.63614 18.3646L8.22192 16.9504L13.1717 12.0007Z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- content area -->
+      <div class="mt-5  border border-gray-200 rounded-lg border border-gray-200 rounded-lg   bg-[#cccccc0a]">
+        <!-- detail section -->
+        {% if product.metafields.custom.left_right_one_title %}
+        <div class="scroll-mt-[120px] target:bg-lightYellow transition-colors duration-300 detail-section border bg-white border-gray-200 shadow-sm px-5 pt-10 pb-16" id="detail">
+         {% if product.metafields.custom.left_right_one_title %}
+          <h3 class="font-Golos text-2xl text-center">
+           {{ product.metafields.custom.left_right_one_title}}
+          </h3>
+          {% endif %}
+          <div class=" {% if product.metafields.custom.left_right_one_image and product.metafields.custom.left_right_one_text %}grid {% endif %} md:grid-cols-2 lg:grid-cols-3 items-center gap-14">
+            {% if product.metafields.custom.left_right_one_image %}
+            <div>
+              
+              <img
+                class="lg:max-w-[600px] lg:max-h-[410px] object-contain"
+                loading="lazy"
+                src="{{ product.metafields.custom.left_right_one_image | img_url: 'master' }}"
+                alt="2lbs x 6 pcs ( 2 pcs each)"
+                title="Our Vision"
+                height="100%"
+                width="100%"
+              >
+            </div>
+            {% endif %}
+            {% if product.metafields.custom.left_right_one_text %}
+            <div class="font-Golos text-base md:text-lg font-normal pt-3 lg:col-span-2">
+              <p>
+                  {{ product.metafields.custom.left_right_one_text}}
+              </p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+          <!-- certificate section -->
+        {% if product.metafields.custom.certificate_one_title or product.metafields.custom.certificate_two_title
+        or product.metafields.custom.certificate_three_title or product.metafields.custom.certificate_four_title
+        or product.metafields.custom.certificate_five_title or product.metafields.custom.certificate_six_title %}
+        <div class="certificate-section bg-white border border-gray-200 rounded-lg shadow mx-5 mt-[-30px]">
+          <div class="grid md:grid-cols-2 lg:grid-cols-3">
+            <!--  -->
+            {% if product.metafields.custom.certificate_one_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_one_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_one_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_one_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_one_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_one_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_one_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            <!--  -->
+            {% if product.metafields.custom.certificate_two_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_two_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_two_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_two_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_two_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_two_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_two_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            <!--  -->
+           {% if product.metafields.custom.certificate_three_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_three_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_three_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_three_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_three_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_three_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_three_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            <!--  -->
+              {% if product.metafields.custom.certificate_four_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_four_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_four_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_four_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_four_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_four_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_four_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            <!--  -->
+             {% if product.metafields.custom.certificate_five_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_five_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_five_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_five_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_five_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_five_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_five_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+            <!--  -->
+             {% if product.metafields.custom.certificate_six_title %}
+            <div class="flex gap-5 p-5 border-r border-b border-1 border-gray-200 items-start">
+              {% if product.metafields.custom.certificate_six_image  %}
+              <img
+                src="{{ product.metafields.custom.certificate_six_image | img_url: 'master' }}"
+                width="50px"
+                height="50px"
+                class="object-contain"
+              >
+              {% endif %}
+              <div>
+              {% if product.metafields.custom.certificate_six_title  %}
+                <p class="font-Golos text-base font-semibold">
+                  {{ product.metafields.custom.certificate_six_title  }}
+                </p>
+                {% endif %}
+              {% if product.metafields.custom.certificate_six_text  %}
+                <p class="font-Inter text-sm">
+                  {{ product.metafields.custom.certificate_six_text }}
+                </p>
+                {% endif %}
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+          {% endif %}
+        <!-- review -->
+        <div class="single-review text-center py-10 px-7">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/rating.png?v=1749458900"
+            width="200px"
+            height=""
+            class="mx-auto text-center object-contain"
+          >
+          <p class="font-Inter text-lg mt-3">
+            "This is my favorite gluten free flour blend. It’s the most affordable and I love that it’s made in a kosher
+            and completely vegan kitchen. This is what I’ve been looking for. Will definitely purchase again !"
+          </p>
+          <a class="mt-12 inline-block font-Golos cursor-pointer capitalize text-center bg-transparent hover:bg-green hover:text-white hover:border-green border border-1 border-gray-300 rounded-md px-5 py-1 mx-4 mt-4">
+            read more reviews
+          </a>
+        </div>
+        <!-- wholesale ingredients -->
+        {% if product.metafields.custom.right_left_one_title %}
+        <div class="{% if product.metafields.custom.right_left_one_image and product.metafields.custom.right_left_one_text %}grid {% endif %} md:grid-cols-2 lg:grid-cols-3 items-center gap-14 px-7 border-t border-1 border-gray-300 py-7">
+          <div class="font-Golos text-base md:text-lg font-normal pt-3 lg:col-span-2">
+             {% if product.metafields.custom.right_left_one_title %}
+            <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase mb-3">
+              {{ product.metafields.custom.right_left_one_title }}
+            </h2>
+            {% endif %}
+           {% if product.metafields.custom.right_left_one_text %}
+            <p>
+              {{ product.metafields.custom.right_left_one_text }}
+            </p>
+            {% endif %}
+          </div>
+          {% if product.metafields.custom.right_left_one_image %}
+          <div>
+            <img
+              class="lg:max-w-[600px] lg:max-h-[410px] object-contain"
+              loading="lazy"
+              src="{{ product.metafields.custom.right_left_one_image | img_url: 'master' }}"
+              alt="2lbs x 6 pcs ( 2 pcs each)"
+              title="Our Vision"
+              height="100%"
+              width="100%"
+            >
+          </div>
+          {% endif %}
+        </div>
+        {% endif %}
+          <!-- restrictions -->
+           {% if product.metafields.custom.left_right_two_title %}
+        <div class="{% if product.metafields.custom.left_right_two_image and product.metafields.custom.left_right_two_text %}grid {% endif %}  md:grid-cols-2 lg:grid-cols-3 items-center gap-14 px-7 border-t border-1 border-gray-300 py-7">
+           {% if product.metafields.custom.left_right_two_image %}
+          <div>
+            <img
+              class="lg:max-w-[600px] lg:max-h-[410px] object-contain"
+              loading="lazy"
+              src="{{ product.metafields.custom.left_right_two_image | img_url: 'master' }}"
+              alt="2lbs x 6 pcs ( 2 pcs each)"
+              title="Our Vision"
+              height="100%"
+              width="100%"
+            >
+          </div>
+          {% endif %}
+          <div class="font-Golos text-base md:text-lg font-normal pt-3 lg:col-span-2">
+             {% if product.metafields.custom.left_right_two_title %}
+            <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase mb-3">
+              {{ product.metafields.custom.left_right_two_title }}
+            </h2>
+            {% endif %}
+             {% if product.metafields.custom.left_right_two_text %}
+            <p>
+            {{ product.metafields.custom.left_right_two_text }}
+            </p>
+            {% endif %}
+          </div>
+        </div>
+        {% endif %}
+        {% if product.metafields.custom.right_left_two_title %}
+        <!-- mill brand -->
+        <div class="{% if product.metafields.custom.right_left_two_image and product.metafields.custom.right_left_two_text %}grid {% endif %} md:grid-cols-2 lg:grid-cols-3 items-center gap-14 px-7 border-t border-1 border-gray-300 py-7">
+          <div class="font-Golos text-base md:text-lg font-normal pt-3 lg:col-span-2">
+             {% if product.metafields.custom.right_left_two_title %}
+            <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase mb-3">
+              {{ product.metafields.custom.right_left_two_title }}
+            </h2>
+           {% endif %}
+             {% if product.metafields.custom.right_left_two_text %}
+              <p>
+             {{ product.metafields.custom.right_left_two_text }}
+            </p>
+            {% endif %}
+          </div>
+           {% if product.metafields.custom.right_left_two_image %}
+          <div>
+            <img
+              class="lg:max-w-[600px] lg:max-h-[410px] object-contain"
+              loading="lazy"
+              src="{{ product.metafields.custom.right_left_two_image | img_url: 'master' }}"
+              alt="2lbs x 6 pcs ( 2 pcs each)"
+              title="Our Vision"
+              height="100%"
+              width="100%"
+            >
+          </div>
+          {% endif %}
+        </div>
+      {% endif %}
+      </div>
+    </div>
+    <div class="xl:w-[35%]">
+   
+        <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+            <meta itemprop="priceCurrency" content="{{ shop.currency }}">
+
+            <link
+              itemprop="availability"
+              href="http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+            >
+      <form action="/cart/add" method="post" enctype="multipart/form-data" id="AddToCartForm" class="form-vertical">
+      <div class="hidden xl:block">
+      <!-- add to cart area -->
+      <div class="bg-white border border-gray-100 rounded-lg shadow p-4 pt-5 space-y-4">
+        <div>
+          <div class="px-4 py-1 bg-lightYellow font-Inter font-medium w-max -ml-7" style="transform: skewX(-20deg) skewY(0);">
+            Quantity Discounts
+          </div>
+          <p class="font-Golos pt-3"> Regularly: </p>
+          <p class="font-Golos">
+ <span class="text-xl font-semibold">   {%- if product.variants.size > 1 -%}
+<span class="text-4xl text-green font-bold my-3 inline-block VariantPriceContainer" id="">
+    <span class="">
+        {{ product.price | money }} 
+    </span>
+
+    {% for variant in product.variants %}
+    <span class="hidden" data-id="{{ variant.id }}">
+        {{ variant.price | money }}
+    </span>
+    {% endfor %}
+</span>
+{%- else -%}
+<span class="text-4xl text-green font-bold my-3 inline-block">
+    {%- if product.selected_or_first_available_variant.compare_at_price -%}
+    <span class="line-through">
+        {{ product.selected_or_first_available_variant.compare_at_price | money }}
+    </span>
+    {%- endif -%}
+    <span class="">
+        {{ product.price | money }}
+    </span>
+</span>
+{%- endif -%}/Bag</span> 
+          </p>
+        </div>
+           {% if product.variants.size > 1 %}      
+                <div class="variant-select-wrapper flex gap-2">
+                  {% for option in product.options %}                  
+                    <div class="option-group w-full font-Golos">                   
+                        {% assign option_index = forloop.index0 %}
+                        {% for value in product.options_with_values[option_index].values %}
+                         <label for="optionSelect{{ forloop.parentloop.index }}"  id="optionSelect{{ forloop.parentloop.index }}" class="variant-label  data-[checked=true]:border-rose-600 data-[checked=true]:font-semibold  border border-1 border-black rounded-md py-3 font-Inter text-sm font-semibold w-auto min-w-[83px] text-center cursor-pointer">
+                          <input
+                            type="radio"      
+                            value="{{ value }}"    
+                            name="option{{ option_index }}"
+                            class="engraving-radio  attribute-select"
+                            data-option-index="{{ forloop.parentloop.index0 }}"
+                          />
+                          <span class="capitalize">{{ value }}</span>
+                        </label>
+                        {% endfor %}
+                     
+                    </div>
+                  {% endfor %}
+                </div>
+                <input type="hidden" name="id" class="selectedVariantId" value="">
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endif %}
+                    <div id="OutOfStockMessage"
+                                class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                                This product is out of stock.
+                    </div>
+
+                            <div id="AvailabilityMessage"
+                                class="hidden text-redTone font-Golos text-sm font-semibold mt-2">
+                                <!-- Availability message will be inserted here -->
+                            </div>
+
+                            <div id="StockWarningMessage"
+                                class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                                <!-- Stock message will be updated dynamically -->
+                            </div>
+        <!-- add to cart button -->
+        <div class="flex">
+          <div class="font-Inter text-xl p-2 px-0 border border-gray-300 content-center rounded-l-md" id="quantity_area">
+            <input
+              type="text"
+              name="quantity"
+              id="quantity"
+              min="1"
+              value="1"
+              class="max-w-16 px-1 text-center focus:outline-0"
+            >
+              <div
+                                        class="hidden max-sm:text-sm text-xl font-Inter font-semibold text-blackTone leading-normal grid text-center max-w-10">
+                                        <button type="button" id="increaseQuantity"
+                                            class="px-3 border border-l-0 border-lightGray inline-block w-full focus:outline-0">
+                                            +
+                                        </button>
+                                        <button type="button" id="decreaseQuantity"
+                                            class="px-3 border border-l-0 border-t-0 border-lightGray inline-block w-full focus:outline-0">
+                                            -
+                                        </button>
+                                    </div>
+          </div>
+          
+       
+          <button type="submit" name="add" id=""
+                                    class="AddToCart ml-[-2px] rounded-md w-full bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green text-center px-10 py-5">
+                                    <span id="AddToCartText" class="font-Golos text-xl font-semibold leading-normal">{{ 'products.product.add_to_cart' | t }}</span>
+                                </button>
+        </div>
+      </div>
+        </div>
+        </form>
+        </div>
+      <!-- quick shipping -->
+      {% if  product.metafields.custom.quick_shipping_title %}
+      <div class="p-4 bg-white border border-gray-100 rounded-lg shadow mt-4">
+        <!-- Header -->
+        <div class="flex items-start space-x-2 mb-2">
+          <div class="text-blue-600 text-2xl">
+            <!-- Replace with actual icon if needed -->
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="20" fill="#D8F7F5"/>
+              <path d="M17.0681 25.2851C16.937 26.2104 16.4783 27.0571 15.7763 27.6696C15.0743 28.2821 14.1762 28.6193 13.2468 28.6193C12.3175 28.6193 11.4193 28.2821 10.7173 27.6696C10.0154 27.0571 9.55669 26.2104 9.42559 25.2851H8.28418V13.1594C8.28418 12.8652 8.40037 12.5831 8.60719 12.3751C8.814 12.1671 9.09451 12.0503 9.38699 12.0503H24.8263C25.1188 12.0503 25.3993 12.1671 25.6061 12.3751C25.8129 12.5831 25.9291 12.8652 25.9291 13.1594V14.1941H29.2376L32.546 18.6926V25.2851H30.3018C30.1707 26.2104 29.712 27.0571 29.01 27.6696C28.308 28.2821 27.4099 28.6193 26.4805 28.6193C25.5512 28.6193 24.653 28.2821 23.951 27.6696C23.2491 27.0571 22.7904 26.2104 22.6593 25.2851H17.0681ZM25.9291 19.7396H30.3404V19.4235L28.1259 16.4123H25.9291V19.7396ZM26.4805 26.3942C26.9194 26.3942 27.3403 26.2188 27.6506 25.9068C27.961 25.5947 28.1353 25.1714 28.1353 24.73C28.1353 24.2886 27.961 23.8653 27.6506 23.5532C27.3403 23.2411 26.9194 23.0658 26.4805 23.0658C26.0417 23.0658 25.6208 23.2411 25.3104 23.5532C25.0001 23.8653 24.8258 24.2886 24.8258 24.73C24.8258 25.1714 25.0001 25.5947 25.3104 25.9068C25.6208 26.2188 26.0417 26.3942 26.4805 26.3942ZM14.901 24.7305C14.901 24.5121 14.8582 24.2957 14.7751 24.0939C14.692 23.892 14.5701 23.7086 14.4165 23.5542C14.2629 23.3997 14.0806 23.2771 13.8799 23.1935C13.6792 23.1099 13.4641 23.0669 13.2468 23.0669C13.0296 23.0669 12.8145 23.1099 12.6138 23.1935C12.4131 23.2771 12.2307 23.3997 12.0771 23.5542C11.9235 23.7086 11.8017 23.892 11.7185 24.0939C11.6354 24.2957 11.5926 24.5121 11.5926 24.7305C11.5926 25.1718 11.7669 25.5949 12.0771 25.9069C12.3873 26.2189 12.8081 26.3942 13.2468 26.3942C13.6855 26.3942 14.1063 26.2189 14.4165 25.9069C14.7268 25.5949 14.901 25.1718 14.901 24.7305Z" fill="#3B3D3B"/>
+              <path d="M10.2136 19.8038C13.3535 19.8038 15.8989 17.2252 15.8989 14.0442C15.8989 10.8633 13.3535 8.28467 10.2136 8.28467C7.07372 8.28467 4.52832 10.8633 4.52832 14.0442C4.52832 17.2252 7.07372 19.8038 10.2136 19.8038Z" fill="#20A9A1"/>
+              <path d="M11.313 16.1526C11.2744 16.1916 11.2359 16.1916 11.1781 16.1916C11.1203 16.1916 11.0817 16.1721 11.0432 16.1526C10.9661 16.094 10.9661 15.9769 11.0432 15.9183L13.3366 13.8683L11.0432 11.8183C10.9661 11.7597 10.9661 11.6425 11.0432 11.584C11.1203 11.5254 11.2359 11.5254 11.2937 11.584L13.722 13.7511C13.7991 13.8097 13.7991 13.9268 13.722 13.9854L11.313 16.1526Z" stroke="white" stroke-width="1.20589" stroke-miterlimit="10"/>
+              <path d="M7.92138 16.1526C7.88283 16.1916 7.84429 16.1916 7.78647 16.1916C7.72866 16.1916 7.69011 16.1721 7.65157 16.1526C7.57448 16.094 7.57448 15.9769 7.65157 15.9183L9.94496 13.8683L7.67084 11.8183C7.59375 11.7597 7.59375 11.6425 7.67084 11.584C7.74793 11.5254 7.86356 11.5254 7.92138 11.584L10.3497 13.7511C10.4268 13.8097 10.4268 13.9268 10.3497 13.9854L7.92138 16.1526Z" stroke="white" stroke-width="1.20589" stroke-miterlimit="10"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-Golos font-semibold text-gray-800 text-lg">
+              {{  product.metafields.custom.quick_shipping_title }}
+            </p>
+             {% if  product.metafields.custom.quick_shipping_days %}
+            <div class="font-Inter text-sm text-blackTone">
+           {{ product.metafields.custom.quick_shipping_days }}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Product Overview -->
+        {% if product.metafields.custom.quick_shipping_text %}
+          <div class="text-base font-Inter text-blackTone mb-2">
+       {{ product.metafields.custom.quick_shipping_text }}
+            </div>
+        {% endif %}
+      </div>
+      {% endif %}
+      <!-- bobs -->
+      {% if product.metafields.custom.image_one  %}
+      <div class="p-4 bg-white border border-gray-100 rounded-lg shadow mt-4 text-center">
+        <img src="{{ product.metafields.custom.image_one | img_url: 'master' }}">
+        <!-- <a href="#" class="text-greenTone2 font-Golos"> View all Bob's Red Mill Bulk Flour </a> -->
+      </div>
+      {% endif %}
+       {% if product.metafields.custom.image_two  %}
+      <!-- passion -->
+      <div class="mt-4">
+        <img
+          src="{{ product.metafields.custom.image_two | img_url: 'master' }}"
+          width="100%"
+          class="rounded-lg"
+        >
+      </div>
+      {% endif %}
+      <!-- Resources and Downloads -->
+      <div id="resource" class="scroll-mt-[120px] target:border-green target:border-4 target:rounded-2xl p-4 bg-white border border-gray-100 rounded-lg shadow mt-4">
+        <p class="font-Golos font-semibold text-gray-800 text-lg">Resources and Downloads</p>
+        <div class="grid grid-cols-3 gap-5 my-3">
+          <div class="text-center">
+            <a href="#">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/resources.webp?v=1749540248"
+                width="100%"
+                height=""
+                class="border border-1 border-gray-200 rounded-sm" 
+              >
+            </a>
+            <a href="#" class="text-greenTone2 font-Inter text-base">Nutrition </a>
+          </div>
+          <!--  -->
+          <div class="text-center">
+            <a href="#">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/resources.webp?v=1749540248"
+                width="100%"
+                height=""
+                class="border border-1 border-gray-200 rounded-sm"
+              >
+            </a>
+            <a href="#" class="text-greenTone2 font-Inter text-base">Gluten-Free Statement </a>
+          </div>
+          <!--  -->
+          <div class="text-center">
+            <a href="#">
+              <img
+                src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/resources.webp?v=1749540248"
+                width="100%"
+                height=""
+                class="border border-1 border-gray-200 rounded-sm"
+              >
+            </a>
+            <a href="#" class="text-greenTone2 font-Inter text-base">Kosher Certification </a>
+          </div>
+        </div>
+        <p class="font-Inter text-sm">A PDF viewer is required to view this product's information.</p>
+        <p class="font-Inter text-sm text-greenTone2 underline">Download Adobe Acrobat software</p>
+        <!-- resource -->
+        <p class="text-lg font-Inter font-semibold text-blackTone mb-2 mt-5">Resources</p>
+        <ul class="space-y-2 text-greenTone2 mt-3">
+          <li class="flex items-start gap-2 text-lg font-Inter ">
+            <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/open-book.png?v=1749541808">
+            Accommodate More Customers with Gluten-Free Baking
+          </li>
+          <li class="flex items-start gap-2 text-lg font-Inter ">
+            <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/open-book.png?v=1749541808">Types of Flour
+          </li>
+          <li class="flex items-start gap-2 text-lg font-Inter ">
+            <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/open-book.png?v=1749541808">Types of Grains
+          </li>
+        </ul>
+      </div>
+        {% if product.metafields.custom.specs_title  %}
+                <!-- specs -->
+      <div id="specification" class="scroll-mt-[120px] target:border-green target:border-4 target:rounded-2xl  bg-white shadow-md border border-gray-200 rounded-md shadow-sm mt-5">
+        <div class="font-Golos font-semibold text-gray-800 text-xl p-4 border-b border-1 border-gray-200">
+          {{ product.metafields.custom.specs_title }}
+        </div>
+        {{ product.metafields.custom.specs_content }}
+      
+      </div>
+       {% endif %}
+    </div>
+  </div>
+  <!-- related items -->
+  <div class="related-items mt-5 mb-20">
+    <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">Items You Might Like</h2>
+    <div class="bg-white border border-1 border-gray-200 rounded-lg shadow-lg mt-5 overflow-x-scroll lg:overflow-x-hidden">
+    <div class="flex lg:grid grid-cols-6">
+      <div class="p-7 text-center border-r border-1 border-gray-300 whitespace-nowrap lg:whitespace-normal">
+        <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/TeffGrainBrown1lb7x7.5x2.5.jpg?v=1746702207" width="" height="">
+        <p class="text-greenTone2 text-lg font-Inter capitalize mt-3">
+          bulk flour
+        </p>
+        <p class="text-lg capitalize mt-16">
+          125 products
+        </p>
+      </div>
+      <!--  -->
+       <div class="p-7 text-center border-r border-1 border-gray-300 whitespace-nowrap lg:whitespace-normal">
+        <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/TeffGrainBrown1lb7x7.5x2.5.jpg?v=1746702207" width="" height="">
+        <p class="text-greenTone2 text-lg font-Inter capitalize mt-3">
+          bulk flour
+        </p>
+        <p class="text-lg capitalize mt-16">
+          125 products
+        </p>
+      </div>
+      <!--  -->
+       <div class="p-7 text-center border-r border-1 border-gray-300 whitespace-nowrap lg:whitespace-normal">
+        <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/TeffGrainBrown1lb7x7.5x2.5.jpg?v=1746702207" width="" height="">
+        <p class="text-greenTone2 text-lg font-Inter capitalize mt-3">
+          bulk flour
+        </p>
+        <p class="text-lg capitalize mt-16">
+          125 products
+        </p>
+      </div>
+      <!--  -->
+       <div class="p-7 text-center border-r border-1 border-gray-300 whitespace-nowrap lg:whitespace-normal">
+        <img src="https://cdn.shopify.com/s/files/1/0725/2197/3986/files/TeffGrainBrown1lb7x7.5x2.5.jpg?v=1746702207" width="" height="">
+        <p class="text-greenTone2 text-lg font-Inter capitalize mt-3">
+          bulk flour
+        </p>
+        <p class="text-lg capitalize mt-16">
+          125 products
+        </p>
+      </div>
+    </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+
+const variantstock = [
+  {% for variant in product.variants %}
+    {
+      id: {{ variant.id }},
+      inventory_quantity: {{ variant.inventory_quantity | default: 'null' }},
+      inventory_policy: "{{ variant.inventory_policy | escape }}"
+    }{% if forloop.last == false %},{% endif %}
+  {% endfor %}
+];
+document.addEventListener('DOMContentLoaded', function () {
+  // Update the URL with the selected variant ID
+  function updateURLWithVariant(variantId) {
+      const newURL = new URL(window.location.href);
+      newURL.searchParams.set('variant', variantId);  // Adding variant ID to the URL
+      window.history.pushState({ path: newURL.href }, '', newURL.href);  // Update browser history and URL
+  }
+
+  const quantityInput = document.getElementById('quantity');
+  const incrementBtn = document.getElementById('increaseQuantity');
+  const decrementBtn = document.getElementById('decreaseQuantity');
+  const attributeSelects = document.querySelectorAll('.attribute-select');
+  // const addToCartButton = document.getElementById('AddToCart');
+  const addToCartButtons = document.querySelectorAll('.AddToCart');
+
+  // const selectedVariantIdInput =document.querySelector('.selectedVariantId');
+  const outOfStockMessage = document.getElementById('OutOfStockMessage');
+  const quantityArea = document.getElementById('quantity_area');
+  const stockWarningMessage = document.getElementById('StockWarningMessage');
+
+  const urlParams1 = new URLSearchParams(window.location.search);
+  if(urlParams1.get('variant')){
+    let currentVariantId = urlParams1.get('variant');
+    const stock = variantstock.find((variant) => variant.id == currentVariantId);
+    if(stock && stock.inventory_policy !== 'continue'){
+      if(stock.inventory_quantity == 0){
+        // addToCartButton.setAttribute('disabled', 'true'); // Disable the button
+        addToCartButtons.forEach(button => button.setAttribute('disabled', 'true'));
+
+        outOfStockMessage.classList.remove('hidden');
+      }
+      else {
+        // addToCartButton.removeAttribute('disabled'); // Enable the button
+        addToCartButtons.forEach(button => button.removeAttribute('disabled'));
+
+        outOfStockMessage.classList.add('hidden');
+      }
+    }
+  }
+
+  const variants = {{ product.variants | json }};
+  const options = {{ product.options | json }};
+  const selectedOptions = {};
+
+  // Get the cart data
+  const cart = {{ cart | json }};
+
+  // Determine if it's a simple product or variant-based product
+  const isSimpleProduct = variants.length === 1; // If there is only one variant, treat it as simple product
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if(urlParams.get('variant')){
+    let currentVariantId = urlParams.get('variant');
+  }
+  else{
+    let currentVariantId = isSimpleProduct ? variants[0].id : null;
+  }
+
+  // If simple product, initialize for the single variant
+  if (isSimpleProduct) {
+    currentVariantId = variants[0].id; // Only one variant, treat it as the current variant
+  }
+
+  // Check if the product is already in the cart and get the current quantity in the cart
+  function getCartQuantityForProduct(variantId) {
+    let quantityInCart = 0;
+    cart.items.forEach(item => {
+      if (item.variant_id === variantId) {
+        quantityInCart = item.quantity;
+      }
+    });
+    return quantityInCart;
+  }
+
+  // Validate stock quantity with combined cart and entered quantities
+  function validateStock() {
+    const enteredQuantity = parseInt(quantityInput.value, 10);
+    const cartQuantity = getCartQuantityForProduct(currentVariantId);
+    const combinedQuantity = enteredQuantity + cartQuantity;
+    const urlParams = new URLSearchParams(window.location.search);
+    let stock;
+    if(urlParams.get('variant')){
+      let currentVariantId = urlParams.get('variant');
+      stock = variantstock.find(variant => variant.id === parseInt(currentVariantId, 10));
+    }
+    else{
+      stock = variantstock.find((variant) => variant.id === currentVariantId);
+    }
+    if(stock && stock.inventory_policy !== 'continue'){
+      if (stock && stock.inventory_quantity !== null) {
+        if (combinedQuantity > stock.inventory_quantity) {
+          // addToCartButton.disabled = true;
+          addToCartButtons.forEach(button => button.disabled = true);
+
+          if(cartQuantity > 0){
+            stockWarningMessage.textContent = `Only ${stock.inventory_quantity} items in stock. You have ${cartQuantity} in your cart.`;
+          }
+          else{
+            stockWarningMessage.textContent = `Only ${stock.inventory_quantity} items in stock.`;
+          }
+          stockWarningMessage.classList.remove('hidden');
+          OutOfStockMessage.classList.add('hidden');
+        } else {
+          addToCartButton.disabled = false;
+          stockWarningMessage.classList.add('hidden');
+        }
+      } else {
+        stockWarningMessage.classList.remove('hidden');
+        // addToCartButton.disabled = true;
+        addToCartButtons.forEach(button => button.disabled = true);
+
+      }
+    }
+  }
+
+  // Handle quantity changes and validate stock
+  quantityInput.addEventListener('input', validateStock);
+  incrementBtn.addEventListener('click', () => {
+    quantityInput.value = parseInt(quantityInput.value) + 1;
+    validateStock();
+  });
+  decrementBtn.addEventListener('click', () => {
+    if (parseInt(quantityInput.value) > 1) {
+      quantityInput.value = parseInt(quantityInput.value) - 1;
+    }
+    validateStock();
+  });
+
+  // Handle changes in attribute selects for variant-based products
+  if (!isSimpleProduct) {
+    attributeSelects.forEach((select) => {
+      select.addEventListener('change', function () {
+        const optionIndex = parseInt(this.dataset.optionIndex, 10);
+        const selectedValue = this.value;
+
+        selectedOptions[optionIndex] = selectedValue;
+        // addToCartButton.setAttribute('disabled', 'true'); // Disable the button
+        addToCartButtons.forEach(button => button.setAttribute('disabled', 'true'));
+
+        let matchingVariant = variants.find((variant) => {
+          return variant.options.every((optionValue, index) => {
+            return !selectedOptions[index] || selectedOptions[index] === optionValue;
+          });
+        });
+
+
+
+        {% comment %} CHANGE PRODUCT IMAGE {% endcomment %}
+        if (matchingVariant && matchingVariant.featured_image) {
+          const imageUrl = matchingVariant.featured_image.src;
+          const productImageElement = document.getElementById('productImage'); 
+          if (productImageElement) {
+              productImageElement.src = imageUrl;
+          }
+          const productImageZoom = document.getElementById('zoom1'); 
+          if (productImageZoom) {
+            productImageZoom.href = imageUrl;
+          }
+          const price = matchingVariant.featured_image.src;
+        }
+        {% comment %} CHANGE PRODUCT IMAGE {% endcomment %}
+
+        if (matchingVariant) {
+          currentVariantId = matchingVariant.id;
+          // selectedVariantIdInput.value = matchingVariant.id;
+document.querySelectorAll('.selectedVariantId').forEach(input => {
+  input.value = matchingVariant.id;
+});
+          // Update the URL with the selected variant ID
+            updateURLWithVariant(matchingVariant.id);
+
+          // Hide all spans inside the VariantPriceContainer
+          // const allVariantPrices = document.querySelectorAll(`.VariantPriceContainer span`);
+          // allVariantPrices.forEach((priceSpan) => {
+          //   priceSpan.style.display = 'none';
+          // });
+
+          // // Show the span with the matching data-id
+          // const variantElement = document.querySelector(`[data-id="${currentVariantId}"]`);
+          // if (variantElement) {
+          //   variantElement.style.display = 'block';
+          // }
+document.querySelectorAll('.VariantPriceContainer').forEach(container => {
+  // Hide all spans inside each VariantPriceContainer
+  container.querySelectorAll('span').forEach(span => {
+    span.style.display = 'none';
+  });
+
+  // Show the span matching the selected variant ID
+  const match = container.querySelector(`[data-id="${currentVariantId}"]`);
+  if (match) {
+    match.style.display = 'inline-block';
+  }
+});
+
+          if (matchingVariant.available) {
+             addToCartButtons.forEach(button => {
+    button.disabled = false;
+    button.style.opacity = '1';
+  });
+            // addToCartButton.disabled = false;
+            outOfStockMessage.classList.add('hidden');
+            validateStock();
+          } else {
+            // addToCartButton.disabled = true;
+            addToCartButtons.forEach(button => button.disabled = true);
+
+            // addToCartButton.style.opacity = '0.5';
+            addToCartButtons.forEach(button => button.style.opacity = '0.5');
+
+            outOfStockMessage.classList.remove('hidden');
+          }
+        } else {
+          selectedVariantIdInput.value = '';
+          // addToCartButton.disabled = true;
+          addToCartButtons.forEach(button => button.disabled = true);
+
+          // addToCartButton.style.opacity = '0.5';
+          addToCartButtons.forEach(button => button.style.opacity = '0.5');
+
+          outOfStockMessage.classList.remove('hidden');
+        }
+        stockWarningMessage.classList.add('hidden');
+      });
+    });
+
+    // Call validateStock for the default selected variant immediately
+    const defaultVariant = variants.find(variant => {
+      return variant.options.every((optionValue, index) => {
+        return !selectedOptions[index] || selectedOptions[index] === optionValue;
+      });
+    });
+
+    if (defaultVariant) {
+      currentVariantId = defaultVariant.id;
+      document.querySelectorAll('.selectedVariantId').forEach(input => {
+  input.value = defaultVariant.id;
+});
+      // selectedVariantIdInput.value = defaultVariant.id;
+      validateStock();
+    }
+  } else {
+    // For simple products, no variant selection needed, just ensure the stock is validated
+    selectedVariantIdInput.value = currentVariantId;
+    validateStock(); // Validate stock when page loads
+  }
+  // Initially validate the stock for the selected variant or simple product
+  validateStock();
+});
+
+// Get the variant ID from the URL
+function getVariantIdFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('variant');
+}
+
+// On page load, check if there's a variant ID in the URL and select it
+document.addEventListener('DOMContentLoaded', function() {
+  // const selectedVariantIdInput = document.querySelector('.selectedVariantId');
+  const attributeSelects = document.querySelectorAll('.variant-selector');
+  const variantIdFromURL = getVariantIdFromURL();
+  const variants = {{ product.variants | json }};
+  if (variantIdFromURL) {
+      const matchingVariant = variants.find(variant => variant.id == variantIdFromURL);
+      
+      if (matchingVariant) {
+          // Set the selected variant ID
+        document.querySelectorAll('.selectedVariantId').forEach(input => {
+  input.value = matchingVariant.id;
+});
+          // selectedVariantIdInput.value = matchingVariant.id;
+          currentVariantId = matchingVariant.id;
+          
+          // Pre-select options based on the variant's options
+          matchingVariant.options.forEach((optionValue, index) => {
+              const select = attributeSelects[index];
+              if (select) {
+                  select.value = optionValue;
+              }
+          });
+
+         // Hide all spans inside the VariantPriceContainer
+         // const allVariantPrices = document.querySelectorAll(`.VariantPriceContainer span`);
+         // allVariantPrices.forEach((priceSpan) => {
+         //   priceSpan.style.display = 'none';
+         // });
+
+         // // Show the span with the matching data-id
+         // const variantElement = document.querySelector(`[data-id="${currentVariantId}"]`);
+         // if (variantElement) {
+         //   variantElement.style.display = 'block';
+         // }
+        document.querySelectorAll('.VariantPriceContainer').forEach(container => {
+  // Hide all spans inside each VariantPriceContainer
+  container.querySelectorAll('span').forEach(span => {
+    span.style.display = 'none';
+  });
+
+  // Show the span matching the selected variant ID
+  const match = container.querySelector(`[data-id="${currentVariantId}"]`);
+  if (match) {
+    match.style.display = 'inline-block';
+  }
+});
+      }
+  }
+});
+</script>
+<!-- JavaScript -->
+                <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+  jQuery(document).ready(function ($) {
+    const $stickyHeader = $('#stickyHeader');
+    const $closeSticky = $('.close-sticky');
+    const $backToTop = $('.back-to-top');
+
+    function handleScroll() {
+      if ($(window).width() > 768) {
+        if ($(window).scrollTop() > 200) {
+          $stickyHeader.removeClass('hidden');
+        } else {
+          $stickyHeader.addClass('hidden');
+        }
+      } else {
+        $stickyHeader.addClass('hidden');
+      }
+    }
+
+    // Scroll, load, and resize event bindings
+    $(window).on('scroll load resize', handleScroll);
+
+    // Click handlers
+    $closeSticky.on('click', function () {
+      $stickyHeader.addClass('hidden');
+      $('html, body').animate({ scrollTop: 0 }, 'slow'); // Scroll to top
+    });
+
+    $backToTop.on('click', function () {
+      $stickyHeader.addClass('hidden');
+        $('html, body').animate({ scrollTop: 0 }, 'slow'); // Scroll to top
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Product Section New",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "policy",
+      "name": "Add Policy",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+<section class="py-14 md:py-20" id="home_categories">
+  <div class="container md:space-y-14 space-y-8">
+    <div class="grid md:grid-cols-3 xl:grid-cols-3 gap-8 justify-items-center text-center">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="group">
+          <div
+            class="flex justify-center items-center p-2 max-[767px]:w-[295px] lg:w-[380px] md:mt-[26px] ease-in-out duration-500 overflow-hidden"
+          >
+            <img
+              class="object-contain mix-blend-multiply transform scale-95 group-hover:scale-105 transition-transform duration-500 ease-in-out"
+              width="100%"
+              height="100%"
+              src="{{ block.settings.image | img_url: 'original' }}"
+              alt="{{ block.settings.title }} Image"
+              loading="lazy"
+            >
+          </div>
+          <h2 class="text-base md:text-xl font-semibold font-Inter text-blackTone">
+            {{ block.settings.title }}
+          </h2>
+        </a>
+        
+      {% endfor %}
+    </div>
+
+    {% if section.settings.see_all_products_button_text != blank %}
+    <div class="flex justify-center">
+      <a
+        href="{{ section.settings.see_all_products_url }}" title="{{- section.settings.see_all_products_button_text -}}"
+        class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max px-6 md:px-10 md:py-4 py-2 rounded-[30px]"
+      >
+        <span class="font-Golos text-sm md:text-xl font-semibold leading-normal">
+          {{- section.settings.see_all_products_button_text -}}
+        </span>
+
+        <svg class="w-4 md:w-6" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line class="group-hover:stroke-green duration-300" y1="9.1203" x2="26.7176" y2="9.1203" stroke="white"
+            stroke-width="2" />
+          <line class="group-hover:stroke-green duration-300" y1="-1" x2="13.7882" y2="-1"
+            transform="matrix(0.707107 0.707107 0.707107 -0.707107 18.1479 6.10352e-05)" stroke="white"
+            stroke-width="2" />
+          <line class="group-hover:stroke-green duration-300" y1="-1" x2="14.2637" y2="-1"
+            transform="matrix(-0.707107 0.707107 0.707107 0.707107 27.8977 9.74995)" stroke="white" stroke-width="2" />
+        </svg>
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Categories",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "see_all_products_button_text",
+      "label": "See All Products Button Text",
+      "default": "See All Products"
+    },
+    {
+      "type": "url",
+      "id": "see_all_products_url",
+      "label": "See All Products URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_block",
+      "name": "Category Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Whole Oat Flour"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Categories"
+    }
+  ]
+}
+{% endschema %}

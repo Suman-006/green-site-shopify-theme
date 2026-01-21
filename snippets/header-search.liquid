@@ -1,0 +1,35 @@
+<form action="/search" method="get" class="input-group search-bar" role="search">
+    <div class="flex items-center flex-col">
+      <fieldset>
+        <input id="{{ id }}" class="peer/draft hidden" type="checkbox">
+        <label for="{{ id }}" class="cursor-pointer cursor-pointe border-2 borderlightGray w-max p-2 rounded-full relative group block">
+          <img src="{{ 'icon-black-shade-search.svg' | asset_url }}" alt="Search Icon" width="100" height="100" class="w-[20px] h-[20px] xl:w-[24px] xl:h-[24px] group-hover:scale-[0.80] duration-300 object-contain">
+        </label>
+
+        <!-- search bar modal -->
+        <div
+          class="hidden peer-checked/draft:block absolute left-0 right-0 top-[119px] lg:top-[160px] max-[767px]:top-[93px] bg-white border-b border-[#f2f2f2] z-50">
+          <div class="max-w-[1420px] py-10 px-6 mx-auto">
+            <div class="flex justify-between items-center">
+              <div class="relative w-[calc(100%-80px)] max-[400px]:w-[calc(100%-50px)]">
+                <input required type="search" name="q" value="{{ search.terms | escape }}"
+                  placeholder="Search" class="p-4 outline-none shadow-none border border-black w-full font-Golos font-light text-sm md:text-md tracking-[1.8px]">
+                <input type="hidden" name="type" value="product">
+                <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 -translate-x-3">
+                  <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M15 15L19 19M1 9C1 11.1217 1.84285 13.1566 3.34315 14.6569C4.84344 16.1571 6.87827 17 9 17C11.1217 17 13.1566 16.1571 14.6569 14.6569C16.1571 13.1566 17 11.1217 17 9C17 6.87827 16.1571 4.84344 14.6569 3.34315C13.1566 1.84285 11.1217 1 9 1C6.87827 1 4.84344 1.84285 3.34315 3.34315C1.84285 4.84344 1 6.87827 1 9Z"
+                      stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <label for="{{ id }}" class="cursor-pointer">
+                <img width="100" height="100" src="{{ 'icon-close.svg' | asset_url }}" alt="Cross Icon" title="Cross Icon" class="object-contain w-4 sm:w-5 cursor-pointer">
+              </label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </form>

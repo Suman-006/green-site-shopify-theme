@@ -1,0 +1,63 @@
+<div class="py-14 md:py-20">
+{%- paginate blog.articles by 6 -%}
+    <div class="main-blog page-width container ">
+      <h1 class="title--primary font-Golos font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-blackTone uppercase leading-normal text-center pb-5">
+        Blogs
+      </h1>
+  
+      <div class="blog-articles grid lg:grid-cols-3 md:grid-cols-2 gap-2">
+        {%- for article in blog.articles -%}
+          <div class="blog-articles__article">
+            {%- render 'article-card',
+              article: article,
+              show_image: section.settings.show_image,
+              show_date: section.settings.show_date,
+              show_author: section.settings.show_author,
+              show_excerpt: true
+            -%}
+          </div>
+        {%- endfor -%}
+      </div>
+  
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    </div>
+  {%- endpaginate -%}
+  </div>
+  {% schema %}
+  {
+    "name": "t:sections.main-blog.name",
+    "tag": "section",
+    "class": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:sections.main-blog.settings.header.content"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_image",
+        "default": true,
+        "label": "t:sections.main-blog.settings.show_image.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_date",
+        "default": true,
+        "label": "t:sections.main-blog.settings.show_date.label"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_author",
+        "default": false,
+        "label": "t:sections.main-blog.settings.show_author.label"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:sections.main-blog.settings.paragraph.content"
+      }
+    ]
+  }
+  {% endschema %}
+  

@@ -1,0 +1,557 @@
+<div itemscope itemtype="http://schema.org/Product">
+  <meta itemprop="url" content="{{ shop.url }}{{ product.url }}">
+  <meta itemprop="image" content="{{ product.featured_image.src | img_url: 'grande' }}">
+  <section class="border-t border-greyTone py-8 sm:py-14 lg:py-20">
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 xl:gap-16">
+        <div class="space-y-4 sm:space-y-6 xl:space-y-8">
+          <div class="border-2 border-lightGray p-4 sm:p-8 px-16 productslider-for">
+            {% for image in product.images %}
+              <a
+                href="{{ image.src | img_url: 'master' }}"
+                id="zoom1"
+                data-zoom-id="zoom1"
+                class="MagicZoomPlus my-auto"
+                target="_blank"
+                title=" "
+              >
+                <img
+                  src="{{ image.src | img_url: 'master' }}"
+                  class="w-full object-contain h-[240px] lg:h-[320px] my-auto"
+                  alt="{{ image.alt | escape }}"
+                  title="{{ image.alt | escape }}"
+                  height="100%"
+                  width="100%"
+                  id="productImage"
+                >
+              </a>
+            {% endfor %}
+          </div>
+          <div class="relative">
+            <div class="productslider-nav">
+              {% for image in product.images %}
+                <div class="border border-lightGray p-3">
+                  <img
+                    src="{{ image.src | img_url: 'master' }}"
+                    alt="{{ image.alt | escape }}"
+                    title="{{ image.alt | escape }}"
+                    class="w-full h-full object-contain max-w-24 mx-auto"
+                    height="100%"
+                    width="100%"
+                  >
+                </div>
+              {% endfor %}
+            </div>
+            <button class="product-prev bg-green p-2 px-3 absolute top-1/2 -translate-y-1/2 left-0 -translate-x-1/2">
+              <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line y1="-1" x2="7.93996" y2="-1" transform="matrix(-0.581238 0.813733 0.813733 0.581238 6.61523 2)"
+                  stroke="white" stroke-width="2" />
+                <line y1="-1" x2="7.75335" y2="-1" transform="matrix(0.595228 0.803557 0.803557 -0.595228 2 6.39954)"
+                  stroke="white" stroke-width="2" />
+              </svg>
+            </button>
+            <button class="product-next bg-green p-2 px-3 absolute top-1/2 -translate-y-1/2 right-0 translate-x-1/2">
+              <svg width="7" height="14" viewBox="0 0 7 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="0.813733" y1="1.41876" x2="5.42874" y2="7.87977" stroke="white" stroke-width="2" />
+                <line x1="5.41879" y1="6.99476" x2="0.803783" y2="13.225" stroke="white" stroke-width="2" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="max-[320px]:space-y-1 space-y-4 xl:space-y-6">
+          <h1 class="font-Inter font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-blackTone uppercase leading-normal">
+            {{ product.title }}
+          </h1>
+          {% assign first_collection = product.collections | first %}
+          <div class="max-[320px]:text-base text-xl xl:text-medium font-semibold font-Inter text-greyTone">
+            {% if first_collection %}
+              <p>
+                <a href="{{ first_collection.url }}">{{ first_collection.title }}</a>
+              </p>
+            {% endif %}
+          </div>
+
+          <div class="flex items-center gap-6 xl:gap-8">
+            {%- if product.variants.size > 1 -%}
+              <h2 class="text-xl md:text-medium font-normal font-Inter text-lightGray/70" id="VariantPriceContainer">
+                <span class="text-large text-redTone font-bold">
+                  {{ product.price | money }} - {{ product.variants.last.price | money }}
+                </span>
+
+                {% for variant in product.variants %}
+                  <span class="text-large text-redTone font-bold hidden" data-id="{{ variant.id }}">
+                    {{ variant.price | money }}
+                  </span>
+                {% endfor %}
+              </h2>
+            {%- else -%}
+              <h2 class="text-xl md:text-medium font-normal font-Inter text-lightGray/70 space-x-2 xl:space-x-8">
+                {%- if product.selected_or_first_available_variant.compare_at_price -%}
+                  <span class="line-through">
+                    {{ product.selected_or_first_available_variant.compare_at_price | money }}
+                  </span>
+                {%- endif -%}
+                <span class="text-large text-redTone font-bold">
+                  {{ product.price | money }}
+                </span>
+              </h2>
+            {%- endif -%}
+          </div>
+
+          <div itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+            <meta itemprop="priceCurrency" content="{{ shop.currency }}">
+
+            <link
+              itemprop="availability"
+              href="http://schema.org/{% if product.available %}InStock{% else %}OutOfStock{% endif %}"
+            >
+
+            <form
+              action="/cart/add"
+              method="post"
+              enctype="multipart/form-data"
+              id="AddToCartForm"
+              class="form-vertical">
+              <!-- Product Variant Selection -->
+              {% if product.variants.size > 1 %}
+                <div class="variant-select-wrapper flex gap-2">
+                  {% for option in product.options %}
+                    <div class="option-group w-full font-Golos">
+                      <label for="optionSelect{{ forloop.index }}" class="block font-semibold mb-2">{{ option }}</label>
+                      <select
+                        id="optionSelect{{ forloop.index }}"
+                        class="attribute-select border border-lightGray p-4 w-full outline-0 variant-selector"
+                        data-option-index="{{ forloop.index0 }}"
+                      >
+                        {% assign option_index = forloop.index0 %}
+                        {% for value in product.options_with_values[option_index].values %}
+                          <option value="{{ value }}">{{ value }}</option>
+                        {% endfor %}
+                      </select>
+                    </div>
+                  {% endfor %}
+                </div>
+                <input type="hidden" name="id" id="selectedVariantId" value="">
+              {% else %}
+                <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+              {% endif %}
+
+              <div id="OutOfStockMessage" class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                This product is out of stock.
+              </div>
+
+              <div id="AvailabilityMessage" class="hidden text-redTone font-Golos text-sm font-semibold mt-2">
+                <!-- Availability message will be inserted here -->
+              </div>
+
+              <div id="StockWarningMessage" class="hidden text-redTone text-sm font-Golos font-semibold mt-2">
+                <!-- Stock message will be updated dynamically -->
+              </div>
+
+              <div class="flex gap-6 sm:gap-8 pt-3 sm:pt-6">
+                <!-- Quantity Input -->
+                <div class="flex max-w-max" id="quantity_area">
+                  <div
+                    class="font-Inter font-semibold max-sm:text-xl text-large p-2 px-0 border border-lightGray cols-row-2"
+                  >
+                    <input
+                      type="text"
+                      name="quantity"
+                      id="quantity"
+                      min="1"
+                      value="1"
+                      class="max-w-16 px-1 text-center focus:outline-0"
+                    >
+                  </div>
+
+                  <div
+                    class="max-sm:text-sm text-xl font-Inter font-semibold text-blackTone leading-normal grid text-center max-w-10"
+                  >
+                    <button
+                      type="button"
+                      id="increaseQuantity"
+                      class="px-3 border border-l-0 border-lightGray inline-block w-full focus:outline-0"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      id="decreaseQuantity"
+                      class="px-3 border border-l-0 border-t-0 border-lightGray inline-block w-full focus:outline-0"
+                    >
+                      -
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Add to Cart Button -->
+                <button
+                  type="submit"
+                  name="add"
+                  id="AddToCart"
+                  class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green text-white px-6 py-3 rounded-[25px] w-full sm:w-max font-Inter text-xl lg:text-2xl font-semibold flex items-center justify-center disabled:opacity-50"
+                >
+                  <span id="AddToCartText">{{ 'products.product.add_to_cart' | t }}</span>
+                </button>
+              </div>
+             {% if product.metafields.custom.show_certificates.value %}
+  {% if product.metafields.custom.upload_certificates.value %}
+    <div class="product-certificates">
+      <p class="my-5 text-[20px] font-semibold">Certificates</p>
+
+      <div class="certificates-gallery grid grid-cols-6 gap-10 items-center 
+            max-[1024px]:grid-cols-4 
+            max-[600px]:grid-cols-3">
+        {% for cert in product.metafields.custom.upload_certificates.value %}
+          {% assign file_name = cert | split: '/' | last | split: '.' | first %}
+          
+          <img 
+            src="{{ cert | img_url: 'medium' }}" 
+            alt="{{ file_name | replace: '-', ' ' | replace: '_', ' ' }}"
+            class="certificate-image">
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+{% endif %}
+
+            </form>
+          </div>
+
+          <div class="border-t border-lightGray"></div>
+
+          <div class="space-y-6">
+
+           {% for block in section.blocks %}
+  {% assign img_url = block.settings.icon | img_url: 'original' %}
+  {% assign img_name = img_url | split: '/' | last | split: '?' | first %}
+  {% assign img_name_no_ext = img_name | split: '.' | first | replace: '-', ' ' %}
+
+  <div class="flex gap-4 sm:gap-6">
+    <img
+      src="{{ img_url }}"
+      alt="{{ img_name_no_ext }}"
+      title="{{ img_name_no_ext }}"
+      width="100%"
+      height="100%"
+      loading="lazy"
+      class="w-10 h-10 object-contain"
+    >
+
+    <div class="sm:space-y-1">
+      <h3 class="font-Inter font-semibold text-xl md:text-2xl text-blackTone">
+        {{ block.settings.title }}
+      </h3>
+      <h4 class="font-Inter font-semibold text-sm sm:text-base text-lightGray">
+        {{ block.settings.content }}
+      </h4>
+    </div>
+  </div>
+{% endfor %}
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- product description -->
+
+  <!-- end product description -->
+</div>
+
+<script>
+  
+const variantstock = [
+  {% for variant in product.variants %}
+    {
+      id: {{ variant.id }},
+      inventory_quantity: {{ variant.inventory_quantity | default: 'null' }},
+      inventory_policy: "{{ variant.inventory_policy | escape }}"
+    }{% if forloop.last == false %},{% endif %}
+  {% endfor %}
+];
+document.addEventListener('DOMContentLoaded', function () {
+  // Update the URL with the selected variant ID
+  function updateURLWithVariant(variantId) {
+      const newURL = new URL(window.location.href);
+      newURL.searchParams.set('variant', variantId);  // Adding variant ID to the URL
+      window.history.pushState({ path: newURL.href }, '', newURL.href);  // Update browser history and URL
+  }
+
+  const quantityInput = document.getElementById('quantity');
+  const incrementBtn = document.getElementById('increaseQuantity');
+  const decrementBtn = document.getElementById('decreaseQuantity');
+  const attributeSelects = document.querySelectorAll('.attribute-select');
+  const addToCartButton = document.getElementById('AddToCart');
+  const selectedVariantIdInput = document.getElementById('selectedVariantId');
+  const outOfStockMessage = document.getElementById('OutOfStockMessage');
+  const quantityArea = document.getElementById('quantity_area');
+  const stockWarningMessage = document.getElementById('StockWarningMessage');
+
+  const urlParams1 = new URLSearchParams(window.location.search);
+  if(urlParams1.get('variant')){
+    let currentVariantId = urlParams1.get('variant');
+    const stock = variantstock.find((variant) => variant.id == currentVariantId);
+    if(stock && stock.inventory_policy !== 'continue'){
+      if(stock.inventory_quantity == 0){
+        addToCartButton.setAttribute('disabled', 'true'); // Disable the button
+        outOfStockMessage.classList.remove('hidden');
+      }
+      else {
+        addToCartButton.removeAttribute('disabled'); // Enable the button
+        outOfStockMessage.classList.add('hidden');
+      }
+    }
+  }
+
+  const variants = {{ product.variants | json }};
+  const options = {{ product.options | json }};
+  const selectedOptions = {};
+
+  // Get the cart data
+  const cart = {{ cart | json }};
+
+  // Determine if it's a simple product or variant-based product
+  const isSimpleProduct = variants.length === 1; // If there is only one variant, treat it as simple product
+
+  const urlParams = new URLSearchParams(window.location.search);
+  if(urlParams.get('variant')){
+    let currentVariantId = urlParams.get('variant');
+  }
+  else{
+    let currentVariantId = isSimpleProduct ? variants[0].id : null;
+  }
+
+  // If simple product, initialize for the single variant
+  if (isSimpleProduct) {
+    currentVariantId = variants[0].id; // Only one variant, treat it as the current variant
+  }
+
+  // Check if the product is already in the cart and get the current quantity in the cart
+  function getCartQuantityForProduct(variantId) {
+    let quantityInCart = 0;
+    cart.items.forEach(item => {
+      if (item.variant_id === variantId) {
+        quantityInCart = item.quantity;
+      }
+    });
+    return quantityInCart;
+  }
+
+  // Validate stock quantity with combined cart and entered quantities
+  function validateStock() {
+    const enteredQuantity = parseInt(quantityInput.value, 10);
+    const cartQuantity = getCartQuantityForProduct(currentVariantId);
+    const combinedQuantity = enteredQuantity + cartQuantity;
+    const urlParams = new URLSearchParams(window.location.search);
+    let stock;
+    if(urlParams.get('variant')){
+      let currentVariantId = urlParams.get('variant');
+      stock = variantstock.find(variant => variant.id === parseInt(currentVariantId, 10));
+    }
+    else{
+      stock = variantstock.find((variant) => variant.id === currentVariantId);
+    }
+    if(stock && stock.inventory_policy !== 'continue'){
+      if (stock && stock.inventory_quantity !== null) {
+        if (combinedQuantity > stock.inventory_quantity) {
+          addToCartButton.disabled = true;
+          if(cartQuantity > 0){
+            stockWarningMessage.textContent = `Only ${stock.inventory_quantity} items in stock. You have ${cartQuantity} in your cart.`;
+          }
+          else{
+            stockWarningMessage.textContent = `Only ${stock.inventory_quantity} items in stock.`;
+          }
+          stockWarningMessage.classList.remove('hidden');
+          OutOfStockMessage.classList.add('hidden');
+        } else {
+          addToCartButton.disabled = false;
+          stockWarningMessage.classList.add('hidden');
+        }
+      } else {
+        stockWarningMessage.classList.remove('hidden');
+        addToCartButton.disabled = true;
+      }
+    }
+  }
+
+  // Handle quantity changes and validate stock
+  quantityInput.addEventListener('input', validateStock);
+  incrementBtn.addEventListener('click', () => {
+    quantityInput.value = parseInt(quantityInput.value) + 1;
+    validateStock();
+  });
+  decrementBtn.addEventListener('click', () => {
+    if (parseInt(quantityInput.value) > 1) {
+      quantityInput.value = parseInt(quantityInput.value) - 1;
+    }
+    validateStock();
+  });
+
+  // Handle changes in attribute selects for variant-based products
+  if (!isSimpleProduct) {
+    attributeSelects.forEach((select) => {
+      select.addEventListener('change', function () {
+        const optionIndex = parseInt(this.dataset.optionIndex, 10);
+        const selectedValue = this.value;
+
+        selectedOptions[optionIndex] = selectedValue;
+        addToCartButton.setAttribute('disabled', 'true'); // Disable the button
+        let matchingVariant = variants.find((variant) => {
+          return variant.options.every((optionValue, index) => {
+            return !selectedOptions[index] || selectedOptions[index] === optionValue;
+          });
+        });
+
+
+
+        {% comment %} CHANGE PRODUCT IMAGE {% endcomment %}
+        if (matchingVariant && matchingVariant.featured_image) {
+          const imageUrl = matchingVariant.featured_image.src;
+          const productImageElement = document.getElementById('productImage'); 
+          if (productImageElement) {
+              productImageElement.src = imageUrl;
+          }
+          const productImageZoom = document.getElementById('zoom1'); 
+          if (productImageZoom) {
+            productImageZoom.href = imageUrl;
+          }
+          const price = matchingVariant.featured_image.src;
+        }
+        {% comment %} CHANGE PRODUCT IMAGE {% endcomment %}
+
+        if (matchingVariant) {
+          currentVariantId = matchingVariant.id;
+          selectedVariantIdInput.value = matchingVariant.id;
+
+          // Update the URL with the selected variant ID
+            updateURLWithVariant(matchingVariant.id);
+
+          // Hide all spans inside the VariantPriceContainer
+          const allVariantPrices = document.querySelectorAll(`#VariantPriceContainer span`);
+          allVariantPrices.forEach((priceSpan) => {
+            priceSpan.style.display = 'none';
+          });
+
+          // Show the span with the matching data-id
+          const variantElement = document.querySelector(`[data-id="${currentVariantId}"]`);
+          if (variantElement) {
+            variantElement.style.display = 'block';
+          }
+
+          if (matchingVariant.available) {
+            addToCartButton.disabled = false;
+            outOfStockMessage.classList.add('hidden');
+            validateStock();
+          } else {
+            addToCartButton.disabled = true;
+            addToCartButton.style.opacity = '0.5';
+            outOfStockMessage.classList.remove('hidden');
+          }
+        } else {
+          selectedVariantIdInput.value = '';
+          addToCartButton.disabled = true;
+          addToCartButton.style.opacity = '0.5';
+          outOfStockMessage.classList.remove('hidden');
+        }
+        stockWarningMessage.classList.add('hidden');
+      });
+    });
+
+    // Call validateStock for the default selected variant immediately
+    const defaultVariant = variants.find(variant => {
+      return variant.options.every((optionValue, index) => {
+        return !selectedOptions[index] || selectedOptions[index] === optionValue;
+      });
+    });
+
+    if (defaultVariant) {
+      currentVariantId = defaultVariant.id;
+      selectedVariantIdInput.value = defaultVariant.id;
+      validateStock();
+    }
+  } else {
+    // For simple products, no variant selection needed, just ensure the stock is validated
+    selectedVariantIdInput.value = currentVariantId;
+    validateStock(); // Validate stock when page loads
+  }
+  // Initially validate the stock for the selected variant or simple product
+  validateStock();
+});
+
+// Get the variant ID from the URL
+function getVariantIdFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('variant');
+}
+
+// On page load, check if there's a variant ID in the URL and select it
+document.addEventListener('DOMContentLoaded', function() {
+  const selectedVariantIdInput = document.getElementById('selectedVariantId');
+  const attributeSelects = document.querySelectorAll('.variant-selector');
+  const variantIdFromURL = getVariantIdFromURL();
+  const variants = {{ product.variants | json }};
+  if (variantIdFromURL) {
+      const matchingVariant = variants.find(variant => variant.id == variantIdFromURL);
+      
+      if (matchingVariant) {
+          // Set the selected variant ID
+          selectedVariantIdInput.value = matchingVariant.id;
+          currentVariantId = matchingVariant.id;
+          
+          // Pre-select options based on the variant's options
+          matchingVariant.options.forEach((optionValue, index) => {
+              const select = attributeSelects[index];
+              if (select) {
+                  select.value = optionValue;
+              }
+          });
+
+         // Hide all spans inside the VariantPriceContainer
+         const allVariantPrices = document.querySelectorAll(`#VariantPriceContainer span`);
+         allVariantPrices.forEach((priceSpan) => {
+           priceSpan.style.display = 'none';
+         });
+
+         // Show the span with the matching data-id
+         const variantElement = document.querySelector(`[data-id="${currentVariantId}"]`);
+         if (variantElement) {
+           variantElement.style.display = 'block';
+         }
+      }
+  }
+});
+</script>
+
+{% schema %}
+{
+  "name": "Product Section",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "policy",
+      "name": "Add Policy",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        },
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "content",
+          "label": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

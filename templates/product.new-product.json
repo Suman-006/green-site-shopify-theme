@@ -1,0 +1,62 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product-new",
+      "blocks": {
+        "policy_6bPMxU": {
+          "type": "policy",
+          "settings": {
+            "icon": "shopify://shop_images/success-card-payment_2d78ff1c-d4dd-4098-804e-3a6f974e96e5.png",
+            "title": "Security policy",
+            "content": "edit with the Customer Reassurance module"
+          }
+        },
+        "policy_gCNNUw": {
+          "type": "policy",
+          "settings": {
+            "icon": "shopify://shop_images/courier-car_3514eb3f-25b9-4374-8d33-b1f78a53bf1d.png",
+            "title": "Delivery policy",
+            "content": "edit with the Customer Reassurance module"
+          }
+        },
+        "policy_tbLfdJ": {
+          "type": "policy",
+          "settings": {
+            "icon": "shopify://shop_images/call-support_5333a85b-87b4-475e-9d5c-df36032bb7ec.png",
+            "title": "Customer policy",
+            "content": "edit with the Customer Reassurance module"
+          }
+        }
+      },
+      "block_order": [
+        "policy_6bPMxU",
+        "policy_gCNNUw",
+        "policy_tbLfdJ"
+      ],
+      "settings": {}
+    },
+
+    "additional_products_i3jAGa": {
+      "type": "additional-products",
+      "settings": {}
+    },
+    "related_products_KFdEQd": {
+      "type": "related-products",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "additional_products_i3jAGa",
+    "related_products_KFdEQd"
+  ]
+}

@@ -1,0 +1,94 @@
+<div class="container  xl:p-0 xl:max-w-[1640px] 2xl:max-w-full max-md:px-3 flex gap-4 md:gap-6 justify-between items-center">
+  <div class="md:flex justify-between min-[520px]:gap-7">
+    <a href="tel:{{- section.settings.phone -}}" class="flex items-center gap-1 group" title="contact number">
+      <svg
+        class="w-3 md:w-6"
+        width="18"
+        height="18"
+        viewBox="0 0 18 18"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M2.29183 0.771842C3.41511 -0.405434 5.2648 -0.196248 6.20533 1.12892L7.37016 2.76737C8.13624 3.84541 8.06794 5.35154 7.15879 6.30406L6.93912 6.53563C6.91421 6.63283 6.91168 6.7349 6.93173 6.83335C6.98988 7.23032 7.30462 8.07095 8.62266 9.45255C9.9407 10.8341 10.7437 11.1649 11.1258 11.2272C11.2221 11.2476 11.3216 11.2446 11.4166 11.2185L11.7932 10.8234C12.6017 9.97697 13.8422 9.81838 14.8427 10.3914L16.6057 11.4033C18.1166 12.2673 18.4978 14.4312 17.261 15.7281L15.9494 17.1019C15.5359 17.5349 14.9803 17.8958 14.3028 17.963C12.6322 18.1274 8.73989 17.9173 4.64824 13.6294C0.8298 9.62671 0.0969396 6.13574 0.00371692 4.41556C-0.0424329 3.54574 0.347072 2.81018 0.843644 2.29062L2.29183 0.771842ZM5.09774 2.0036C4.62978 1.34491 3.75847 1.29237 3.26743 1.80707L1.81833 3.32488C1.51374 3.644 1.36791 3.99621 1.38637 4.33286C1.46021 5.69986 2.05092 8.84931 5.62477 12.5952C9.37398 16.524 12.8361 16.6417 14.1745 16.5094C14.4477 16.4831 14.7191 16.3333 14.9729 16.0677L16.2835 14.6929C16.817 14.1344 16.6998 13.1167 15.9448 12.6847L14.1819 11.6738C13.6945 11.3955 13.1241 11.487 12.7697 11.8587L12.3497 12.2994L11.8605 11.7818C12.3497 12.2994 12.3488 12.3004 12.3479 12.3004L12.347 12.3023L12.3442 12.3052L12.3377 12.3111L12.3239 12.3247C12.2849 12.3628 12.2429 12.3973 12.1984 12.4278C12.1245 12.4794 12.0267 12.5368 11.9039 12.5845C11.6547 12.6828 11.3243 12.7353 10.9163 12.6691C10.1161 12.5397 9.05555 11.9647 7.64613 10.4878C6.23764 9.01082 5.68753 7.89971 5.56385 7.05713C5.50017 6.62708 5.55093 6.27877 5.64508 6.01607C5.69689 5.86825 5.77108 5.73025 5.86475 5.60743L5.89428 5.57337L5.90721 5.55878L5.91275 5.55294L5.91551 5.55002L5.91736 5.54808L6.18318 5.26981C6.57823 4.85436 6.63361 4.16648 6.26164 3.64206L5.09774 2.0036Z" fill="white"/>
+      </svg>
+
+      <h4 class="font-Inter font-normal text-xs sm:text-sm lg:text-lg text-white leading-normal group-hover:underline">
+        {{- section.settings.phone -}}
+      </h4>
+    </a>
+    <a href="mailto:{{- section.settings.email -}}" class="flex items-center gap-1 group" title="Email us">
+      <svg
+        class="w-3 md:w-6"
+        width="18"
+        height="16"
+        viewBox="0 0 18 16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M0 4.8608V12.8C0 13.6487 0.31607 14.4626 0.87868 15.0627C1.44129 15.6629 2.20435 16 3 16H15C15.7956 16 16.5587 15.6629 17.1213 15.0627C17.6839 14.4626 18 13.6487 18 12.8V3.2C18 2.35131 17.6839 1.53737 17.1213 0.937258C16.5587 0.337142 15.7956 0 15 0H3C2.20435 0 1.44129 0.337142 0.87868 0.937258C0.31607 1.53737 0 2.35131 0 3.2V4.8608ZM3 1.6H15C15.3978 1.6 15.7794 1.76857 16.0607 2.06863C16.342 2.36869 16.5 2.77565 16.5 3.2V4.384L9 8.6912L1.5 4.384V3.2C1.5 2.77565 1.65804 2.36869 1.93934 2.06863C2.22064 1.76857 2.60218 1.6 3 1.6ZM1.5 6.2016L8.6445 10.304C8.75376 10.3667 8.87591 10.3996 9 10.3996C9.12409 10.3996 9.24624 10.3667 9.3555 10.304L16.5 6.2016V12.8C16.5 13.2243 16.342 13.6313 16.0607 13.9314C15.7794 14.2314 15.3978 14.4 15 14.4H3C2.60218 14.4 2.22064 14.2314 1.93934 13.9314C1.65804 13.6313 1.5 13.2243 1.5 12.8V6.2016Z"
+          fill="white" />
+      </svg>
+
+      <h4 class="font-Inter font-normal text-xs sm:text-sm lg:text-lg text-white leading-normal group-hover:underline">
+        {{- section.settings.email -}}
+      </h4>
+    </a>
+  </div>
+
+  <div class="flex gap-7 items-center">
+    
+    {% comment %} SEARCH AREA {% endcomment %}
+    {% comment %} <div>
+      <form action="/search" method="get" class="input-group search-bar" role="search">
+        <div class="flex items-center flex-col">
+          <fieldset>
+            <input id="draft" class="peer/draft hidden" type="checkbox">
+            <label for="draft" class="cursor-pointer">
+              <img src="{{ 'icon-search.svg' | asset_url }}" alt="Search Icon" title="Serach Icon" width="100" height="100" class="w-5 h-5 object-contain">
+            </label>
+
+            <!-- search bar modal -->
+            <div
+              class="hidden peer-checked/draft:block absolute left-0 right-0 top-[180px] md:top-[205px] bg-white border-b border-[#f2f2f2] z-50">
+              <div class="max-w-[1420px] py-10 px-6 mx-auto">
+                <div class="flex justify-between items-center">
+                  <div class="relative w-[calc(100%-80px)]">
+                    <input required type="search" name="q" value="{{ search.terms | escape }}"
+                      placeholder="Search" class="p-4 outline-none shadow-none border border-black w-full font-Golos font-light text-sm md:text-md tracking-[1.8px]">
+                    <input type="hidden" name="type" value="product">
+                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 -translate-x-3">
+                      <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M15 15L19 19M1 9C1 11.1217 1.84285 13.1566 3.34315 14.6569C4.84344 16.1571 6.87827 17 9 17C11.1217 17 13.1566 16.1571 14.6569 14.6569C16.1571 13.1566 17 11.1217 17 9C17 6.87827 16.1571 4.84344 14.6569 3.34315C13.1566 1.84285 11.1217 1 9 1C6.87827 1 4.84344 1.84285 3.34315 3.34315C1.84285 4.84344 1 6.87827 1 9Z"
+                          stroke="black" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+                  </div>
+
+                  <label for="draft" class="cursor-pointer">
+                    <img width="100" height="100" src="{{ 'icon-close.svg' | asset_url }}" alt="Cross Icon" title="Cross Icon" class="object-contain w-4 sm:w-5 cursor-pointer">
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+    </div> {% endcomment %}
+    {% comment %} SEARCH AREA {% endcomment %}
+
+    <div class="flex items-center gap-2">
+      <a href="{{ routes.account_url }}" title="Account"
+        class="font-Inter font-normal text-xs sm:text-sm lg:text-lg text-white leading-normal hover:opacity-75 duration-300">
+        LOG IN
+      </a>
+      <!-- <span class="border-l-2 border-white h-full"></span>
+      <button
+        class="font-Inter font-normal text-xs sm:text-sm lg:text-lg text-white leading-normal hover:opacity-75 duration-300"
+      >
+        SIGN UP
+      </button> -->
+    </div>
+  </div>
+</div>

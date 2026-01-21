@@ -1,0 +1,99 @@
+<section
+  class="
+  {% unless section.settings.remove_top_spacing %} pt-14 md:pt-20{% endunless %}
+  {% unless section.settings.remove_bottom_spacing %} pb-14 md:pb-20{% endunless %}">
+  <div class="container {% if section.settings.alignment == 'left' %}text-left{% elsif section.settings.alignment == 'right' %}text-right{% else %}text-center{% endif %}">
+    <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase">
+      {{ section.settings.title }}
+    </h2>
+    <div class="font-Inter pt-3 text-lg">
+      {{ section.settings.text }}
+    </div>
+    {% if section.settings.button_text != '' %}
+      <div class="flex justify-center">
+        <a
+          href="{{ section.settings.button_link }}"
+          class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green flex items-center gap-4 w-max px-10 py-5 rounded-[30px]"
+        >
+          <span class="font-Golos text-xl font-semibold leading-normal">
+            {{- section.settings.button_text -}}
+          </span>
+
+          <svg class="w-6" width="28" height="20" viewBox="0 0 28 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <line class="group-hover:stroke-green duration-300" y1="9.1203" x2="26.7176" y2="9.1203" stroke="white"
+              stroke-width="2" />
+            <line class="group-hover:stroke-green duration-300" y1="-1" x2="13.7882" y2="-1"
+              transform="matrix(0.707107 0.707107 0.707107 -0.707107 18.1479 6.10352e-05)" stroke="white"
+              stroke-width="2" />
+            <line class="group-hover:stroke-green duration-300" y1="-1" x2="14.2637" y2="-1"
+              transform="matrix(-0.707107 0.707107 0.707107 0.707107 27.8977 9.74995)" stroke="white" stroke-width="2" />
+          </svg>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Rich Text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Content Alignment",
+      "default": "center",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+    "type": "checkbox",
+      "id": "remove_top_spacing",
+      "label": "Remove Top Spacing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "remove_bottom_spacing",
+      "label": "Remove Bottom Spacing",
+      "default": false
+    },
+   {
+      "type": "text",
+      "id": "title",
+       "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich Text",
+    }
+  ]
+}
+{% endschema %}

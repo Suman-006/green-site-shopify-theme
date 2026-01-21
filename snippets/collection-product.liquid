@@ -1,0 +1,118 @@
+{% comment %}
+  Renders a product card
+{% endcomment %}
+{%- if card_product and card_product != empty -%}
+  <div class="border-2 border-greyTone p-4 sm:py-6 lg:py-8 flex flex-col items-center justify-between gap-2 sm:gap-6 h-full">
+    <div>
+      <a href="{{ card_product.url }}">
+        {%- if card_product.featured_media -%}
+          <img
+            srcset="
+              {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
+              {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
+              {%- if card_product.featured_media.width >= 533 -%}{{ card_product.featured_media | image_url: width: 533 }} 533w,{%- endif -%}
+              {%- if card_product.featured_media.width >= 720 -%}{{ card_product.featured_media | image_url: width: 720 }} 720w,{%- endif -%}
+              {%- if card_product.featured_media.width >= 940 -%}{{ card_product.featured_media | image_url: width: 940 }} 940w,{%- endif -%}
+              {%- if card_product.featured_media.width >= 1066 -%}{{ card_product.featured_media | image_url: width: 1066 }} 1066w,{%- endif -%}
+              {{ card_product.featured_media | image_url }} {{ card_product.featured_media.width }}w
+            "
+            src="{{ card_product.featured_media | image_url: width: 533 }}"
+            alt="{{ card_product.featured_media.alt | escape }}"
+            class="object-contain h-[100px] md:h-[192px]"
+            loading="eager"
+            width="{{ card_product.featured_media.width }}"
+            height="{{ card_product.featured_media.height }}"
+          >
+        {%- endif -%}
+      </a>
+      
+      <h3 class="max-[420px]:text-sm text-base md:text-xl font-semibold font-Golos text-blackTone pt-4 md:pt-1">
+        <a href="{{ card_product.url }}">
+          {{ card_product.title | escape }}
+        </a>
+      </h3>
+      <!-- Display Product Price and Compare-at Price -->
+      <p class="font-Golos text-blackTone text-sm md:text-lg pt-3">
+        {%- if card_product.variants.size > 1 -%}
+          <span> {{ card_product.price | money }} - {{ card_product.variants.last.price | money }} </span>
+        {%- else -%}
+          <span>
+            {{ card_product.price | money }}
+            {%- if card_product.selected_or_first_available_variant.compare_at_price -%}
+              <span class="line-through text-red-500">
+                {{ card_product.selected_or_first_available_variant.compare_at_price | money }}
+              </span>
+            {%- endif -%}
+          </span>
+        {%- endif -%}
+      </p>
+    </div>
+    {%- if card_product.variants.size > 1 or qty_rules -%}
+      <a href="{{ card_product.url }}" class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green text-center gap-4 sm:w-max text-white px-4 sm:px-8 pb-2 md-pb:0 py-1 md:py-3 rounded-[30px]">
+          <span class="font-Golos max-[390px]:text-xs text-sm md:text-xl font-semibold leading-normal">
+            Choose options
+          </span>
+      </a> 
+    {%- else -%}
+      {%- assign is_matched = false -%}
+      {%- assign matched_quantity = 0 -%}
+
+      {%- for item in cart.items -%}
+        {%- if card_product.selected_or_first_available_variant.id == item.variant.id -%}
+          {%- assign is_matched = true -%}
+          {%- assign matched_quantity = item.quantity -%}
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- assign is_disabled = false -%}
+
+      {%- if card_product.selected_or_first_available_variant.inventory_policy != 'continue' -%}
+        {%- if card_product.selected_or_first_available_variant.available == false -%}
+          {%- assign is_disabled = true -%}
+        {%- elsif is_matched and matched_quantity >= card_product.selected_or_first_available_variant.inventory_quantity -%}
+          {%- assign is_disabled = true -%}
+        {%- endif -%}
+      {%- endif -%}
+
+      
+        <form
+              action="/cart/add"
+              method="post"
+              enctype="multipart/form-data"
+              id="AddToCartForm{{ card_product.selected_or_first_available_variant.id }}"
+              class="form-vertical"
+            >
+          <input
+            type="hidden"
+            name="id"
+            value="{{ card_product.selected_or_first_available_variant.id }}"
+            class="product-variant-id"
+          >
+
+          <button
+            id="AddToCart1"
+            type="submit"
+            name="add"
+            class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green text-center gap-4 w-full sm:w-max text-white px-4 sm:px-8 pb-2 md-pb:0 py-1 md:py-3 rounded-[30px]"
+            {% if is_disabled %}
+              disabled
+            {% endif %}
+          >
+            <span id="AddToCartText" class="font-Golos max-[390px]:text-xs text-sm md:text-xl font-semibold leading-normal">
+              {%- if is_disabled -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- else -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- endif -%}
+            </span>
+          </button>
+        </form>
+    
+
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% comment %} VARIANT POPUP {% endcomment %}
+{%- render 'variant-popup' -%}
+{% comment %} END OF VARIANT POPUP {% endcomment %}

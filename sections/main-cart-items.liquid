@@ -1,0 +1,204 @@
+<!-- /templates/cart.liquid -->
+{% comment %}
+
+  For info on test orders:
+    - General http://docs.shopify.com/manual/your-store/orders/test-orders
+    - Shopify Payments - http://docs.shopify.com/manual/more/shopify-payments/testing-shopify-payments
+
+{% endcomment %}
+
+<style>
+  input[type="number"]::-webkit-inner-spin-button, 
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+  }
+  
+  input[type="number"] {
+    -moz-appearance: textfield; /* For Firefox */
+  }
+</style>
+
+{% if cart.item_count > 0 %}
+  <form action="/cart" method="post" novalidate class="cart table-wrap container mx-auto px-3 py-20">
+      <h1 class="font-Golos font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-blackTone uppercase leading-normal text-center pb-5 mb-4 md:mb-10">{{ 'cart.general.title' | t }}</h1>
+
+    <div class="overflow-x-auto">
+    <table class="cart-table full table--responsive max-md:min-w-[800px] w-full">
+      <thead class="cart__row cart__header-labels border-b border-lightGray">
+        <th colspan="2" class="text-left font-Golos text-lg font-semibold leading-6 md:leading-7 tracking-[1.8px] capitalize p-4">{{ 'cart.label.product' | t }}</th>
+        <th class="text-center font-Golos text-lg font-semibold leading-6 md:leading-7 tracking-[1.8px] capitalize py-4">{{ 'cart.label.price' | t }}</th>
+        <th class="text-center font-Golos text-lg font-semibold leading-6 md:leading-7 tracking-[1.8px] capitalize py-4">{{ 'cart.label.quantity' | t }}</th>
+        <th class="text-center font-Golos text-lg font-semibold leading-6 md:leading-7 tracking-[1.8px] capitalize py-4">{{ 'cart.label.total' | t }}</th>
+      </thead>
+      <tbody>
+        {% for item in cart.items %}
+          <tr class="cart__row table__section border-b border-lightGray ">
+            <td data-label="{{ 'customer.order.product' | t }}" class="p-4 w-[70px]">
+              <a href="{{ item.url | within: collections.all }}" class="cart__image">
+                <div class="max-h-[100px] w-[70px] overflow-hidden group">
+                    <img src="{{ item | img_url: 'medium' }}" alt="{{ item.title | escape }}" class="object-contain" height="70" width="70" >
+                </div>
+              </a>
+            </td>
+            <td class="p-4">
+              <a href="{{ item.url }}" class="h4 font-Golos text-md md:text-intermediate font-semibold text-black tracking-[1.8px] capitalize">
+                {{ item.product.title }}
+              </a>
+              {% unless item.variant.title contains 'Default' %}
+                <div class="font-Golos text-xsm md:text-sm font-normal text-black tracking-[1px] capitalize">{{ item.variant.title }}</div>
+              {% endunless %}
+
+               {% if settings.cart_vendor_enable %}
+                <p>{{ item.vendor }}</p>
+              {% endif %}
+
+              {% comment %}
+                Optional, loop through custom product line items if available
+
+                For more info on line item properties, visit:
+                  - http://docs.shopify.com/support/your-store/products/how-do-I-collect-additional-information-on-the-product-page-Like-for-a-monogram-engraving-or-customization
+              {% endcomment %}
+              {% assign property_size = item.properties | size %}
+              {% if property_size > 0 %}
+                {% for p in item.properties %}
+                  {% unless p.last == blank %}
+                    {{ p.first }}:
+
+                    {% comment %}
+                      Check if there was an uploaded file associated
+                    {% endcomment %}
+                    {% if p.last contains '/uploads/' %}
+                      <a href="{{ p.last }}">{{ p.last | split: '/' | last }}</a>
+                    {% else %}
+                      {{ p.last }}
+                    {% endif %}
+
+                    <br>
+                  {% endunless %}
+                {% endfor %}
+              {% endif %}
+
+              <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" class="block cart__remove font-inter text-md md:text-lg font-normal text-red-500 underline">
+                <small>{{ 'cart.general.remove' | t }}</small>
+              </a>
+            </td>
+          
+            <td data-label="{{ 'cart.label.price' | t }}" class="text-center p-4">
+              <span class="h3 font-inter text-md md:text-lg font-normal text-black">
+                {{ item.price | money }}
+              </span>
+            </td>
+          
+            <td data-label="{{ 'cart.label.quantity' | t }}" class="text-center p-4">
+             <div>
+              <div class="flex items-center justify-center">
+                <button type="button" class="quantity-decrement max-w-[60px] text-md md:text-lg border border-r-0 border-gray-400 outline-0 text-center focus:border-green px-4 py-2">-</button>
+                <input type="number" name="updates[]" id="updates_{{ item.key }}" data-stock="{{ item.variant.inventory_quantity }}" 
+                       data-id="{{ item.key }}" value="{{ item.quantity }}" min="1"  max="{{ item.variant.inventory_quantity }}"
+                       class="max-w-[60px] text-md md:text-lg border border-gray-400 outline-0 text-center focus:border-green py-2">
+                <button type="button" class="quantity-increment max-w-[60px] text-md md:text-lg border border-l-0 border-gray-400 outline-0 text-center focus:border-green px-4 py-2">+</button>
+              </div>
+                <div class="stock-message-container mt-1 text-center">
+                  <!-- Stock message will appear here dynamically -->
+                </div>
+             </div>
+            </td>
+          
+            <td data-label="{{ 'cart.label.total' | t }}" class="text-center p-4">
+              <span class="h3 font-inter text-md md:text-lg font-normal text-black">
+                {{ item.line_price | money }}
+              </span>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>  
+    </div>
+
+    <div class="grid cart__row">
+      <div class="grid__item text-right">
+        <p class="font-Golos text-lg md:text-xl font-normal leading-6 md:leading-7 tracking-[1.8px] capitalize mt-10 mb-2">
+          <span class="cart__subtotal-title">{{ 'cart.general.subtotal' | t }}</span>
+          <span class="h3 cart__subtotal">{{ cart.total_price | money }}</span>
+        </p>
+        <div class="mt-8 flex justify-end gap-4">
+          <button type="submit" name="update" class="bg-green hover:bg-transparent duration-300 border border-green group text-white hover:text-green px-6 py-3 rounded-[25px] w-full sm:w-max font-Inter text-base lg:text-xl font-semibold flex items-center justify-center">{{ 'cart.general.update' | t }}</button>
+          <button type="submit" name="checkout" class="hover:bg-green bg-transparent duration-300 border border-green group hover:text-white text-green px-6 py-3 rounded-[25px] w-full sm:w-max font-Inter text-base lg:text-xl font-semibold flex items-center justify-center disabled:opacity-50">{{ 'cart.general.checkout' | t }}</button>
+        </div>
+        
+      </div>
+    </div>
+  </form>
+{% else %}
+  <div class="container py-20 text-center">
+      <h2 class="font-Golos text-md md:text-lg font-bold leading-6 md:leading-9 tracking-[1.8px] capitalize">{{ 'cart.general.title' | t }}</h2>
+      <p class="font-Golos text-md md:text-lg font-normal leading-6 md:leading-9 tracking-[1.8px] capitalize">{{ 'cart.general.empty' | t }}</p>
+  </div>
+{% endif %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const incrementButtons = document.querySelectorAll(".quantity-increment");
+    const decrementButtons = document.querySelectorAll(".quantity-decrement");
+    const quantityInputs = document.querySelectorAll("input[type='number']");
+
+    function handleStockValidation(input) {
+      if (!(input instanceof HTMLElement)) {
+        console.error("Invalid input element:", input);
+        return;
+      }
+
+      const maxStock = parseInt(input.getAttribute("max")) || Infinity;
+      const currentValue = parseInt(input.value) || 0;
+      const messageContainer = input.closest("div").nextElementSibling; // Target the stock-message-container
+
+      if (currentValue > maxStock) {
+        input.value = maxStock; // Reset to maxStock if exceeded
+        if (messageContainer && !messageContainer.innerHTML) {
+          messageContainer.innerHTML = `<span class="text-red-600 text-sm">Only ${maxStock} items in stock.</span>`;
+        }
+      } else if (currentValue < 1) {
+        input.value = 1; // Reset to minimum value
+      } else {
+        if (messageContainer) messageContainer.innerHTML = ""; // Clear any existing message
+      }
+    }
+
+    incrementButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const input = this.parentNode.querySelector("input[type='number']");
+        if (input) {
+          const currentValue = parseInt(input.value) || 0;
+          input.value = currentValue + 1;
+          handleStockValidation(input);
+        }
+      });
+    });
+
+    decrementButtons.forEach((button) => {
+      button.addEventListener("click", function () {
+        const input = this.parentNode.querySelector("input[type='number']");
+        if (input) {
+          const currentValue = parseInt(input.value) || 0;
+          if (currentValue > 1) {
+            input.value = currentValue - 1;
+          }
+          handleStockValidation(input);
+        }
+      });
+    });
+
+    quantityInputs.forEach((input) => {
+      input.addEventListener("keyup", function () {
+        handleStockValidation(this);
+      });
+    });
+
+    // Trigger stock validation on page load for all quantity inputs
+    quantityInputs.forEach((input) => {
+      handleStockValidation(input);
+    });
+  });
+</script>

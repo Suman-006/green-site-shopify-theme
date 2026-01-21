@@ -1,0 +1,400 @@
+<div class="g_side_cart">
+  {% if cart.item_count > 0 %}
+    <div class="g_side_cart_head flex justify-between items-center">
+      <div>
+        <h2 class="font-Golos text-md md:text-lg font-semibold leading-6 tracking-[1.8px] capitalize mb-0">Your Cart</h2>
+        <p class="font-Golos text-[9px] md:text-sm font-normal leading-6 tracking-[1.8px] capitalize text-muted">
+          {{ cart.item_count }} Items
+        </p>
+      </div>
+      <a href="javascript:;" class="close_btn close_cart inline-block" aria-label="close">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-close-small" viewBox="0 0 12 13">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M8.486 9.33 2.828 3.67M2.885 9.385l5.544-5.77"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="min-cart-wrap">
+      {% for item in cart.items %}
+        <div class="g_prod_row single" data-line="{{forloop.index}}">
+          <div class="g_img_outer">
+            <a href="{{item.url}}">
+              <img height="80" width="80" loading="lazy" src="{{ item | img_url: 'large' }}" class="img-fluid">
+            </a>
+          </div>
+          <div class="g_prod_info">
+            <p class="font-Golos text-sm md:text-sm font-normal leading-6 tracking-[1.8px] capitalize">
+              {{ item.product.title }}
+            </p>
+            {% unless item.variant.title contains 'Default' %}
+              <small class="font-Golos text-[9px] md:text-xsm font-normal leading-6 tracking-[1.8px] capitalize text-muted">
+                {{- item.variant.title -}}
+              </small>
+            {% endunless %}
+
+            <a href="#" class="rem">
+              <svg xmlns="http://www.w3.org/2000/svg" height="16" width="14" viewBox="0 0 448 512">
+                <path
+                  d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z" />
+              </svg>
+            </a>
+            <div class="flex flex-wrap items-center gap-2 my-4">
+              <div class="price">
+                <span
+                  class="sale-price font-Golos text-xsm md:text-sm font-normal leading-6 tracking-[1.8px] capitalize text-muted"
+                >
+                  {{- item.line_price | money -}}
+                </span>
+                <!--
+                  <span class="compare-price">( ₹ 1299 )</span>
+                  <span class="discount">35% Off</span>
+                -->
+              </div>
+              {% unless item.variant.title contains 'Default' %}
+                <!--
+                  <div class="prod_select">
+                                                  <select class="changevariant" id="" tabindex="-1">
+
+                                                       {% for variant in item.product.variants %}
+                    <option value="{{ variant.id }}" {% if variant.id == item.variant.id %}selected {% endif %}>
+                      {{ variant.title | split: "/" | first }}
+                    </option>
+                  {% endfor %}
+                                                  </select>
+                                              </div>
+                -->
+              {% endunless %}
+
+              <div class="g_prod_qty flex items-center border border-greyTone">
+                <button
+                  type="button"
+                  class="qty__adjust qty__adjust--minus inline-block group hover:bg-green duration-300 p-1"
+                >
+                  <svg
+                    class="w-4 md:w-5"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path class="group-hover:fill-white duration-300" d="M15.8334 9.99831C15.8334 10.4585 15.4603 10.8316 15 10.8316H5.00002C4.53978 10.8316 4.16669 10.4585 4.16669 9.99831V9.99831C4.16669 9.53807 4.53978 9.16498 5.00002 9.16498H15C15.4603 9.16498 15.8334 9.53807 15.8334 9.99831V9.99831Z" fill="black"/>
+                  </svg>
+                </button>
+                <input
+                  type="number"
+                  readonly
+                  class="form-control font-Golos text-xsm md:text-sm font-normal leading-6 tracking-[1.8px] capitalize text-muted w-[44px] h-[24px] border-0 text-center border-e border-s border-greyTone outline-0"
+                  value="{{item.quantity}}"
+                >
+                <button
+                  type="button"
+                  class="qty__adjust qty__adjust--plus inline-block group hover:bg-green duration-300 p-1"
+                >
+                  <svg
+                    class="w-4 md:w-5"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path class="group-hover:fill-white duration-300" d="M15 10.8316H10.8334V14.9983C10.8334 15.2193 10.7456 15.4313 10.5893 15.5876C10.433 15.7438 10.221 15.8316 10 15.8316C9.77901 15.8316 9.56705 15.7438 9.41077 15.5876C9.25448 15.4313 9.16669 15.2193 9.16669 14.9983V10.8316H5.00002C4.77901 10.8316 4.56705 10.7438 4.41076 10.5876C4.25448 10.4313 4.16669 10.2193 4.16669 9.99831C4.16669 9.7773 4.25448 9.56534 4.41076 9.40906C4.56705 9.25278 4.77901 9.16498 5.00002 9.16498H9.16669V4.99831C9.16669 4.7773 9.25448 4.56534 9.41077 4.40906C9.56705 4.25278 9.77901 4.16498 10 4.16498C10.221 4.16498 10.433 4.25278 10.5893 4.40906C10.7456 4.56534 10.8334 4.7773 10.8334 4.99831V9.16498H15C15.221 9.16498 15.433 9.25278 15.5893 9.40906C15.7456 9.56534 15.8334 9.7773 15.8334 9.99831C15.8334 10.2193 15.7456 10.4313 15.5893 10.5876C15.433 10.7438 15.221 10.8316 15 10.8316Z" fill="black"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="min-cart-footer">
+      <div class="cart-footer-total">
+        <h3
+          class="font-Golos font-light text-sm md:text-md text-gray-700 tracking-[1.8px] leading-6 md:leading-9 capitalize flex justify-between mb-2 pb-2">
+          Your total: <span>{{ cart.total_price | money }}</span>
+        </h3>
+        <a
+          href="/checkout"
+          class="
+            btn btn-primary checkout font-Golos text-xsm md:text-sm font-normal tracking-[1.8px]
+            hover:text-[#436030] text-white px-6 py-2 uppercase bg-green hover:bg-transparent block border-[#436030] border rounded-[30px]
+            duration-300 w-full text-center">
+            Check Out
+          </a
+        >
+      </div>
+    </div>
+
+  {% else %}
+    <div class="g_side_cart_head flex justify-between items-center">
+      <div>
+        <h2 class="font-Golos text-md md:text-lg font-semibold leading-6 tracking-[1.8px] capitalize mb-0">Your Cart</h2>
+        <p class="font-Golos text-[9px] md:text-sm font-normal leading-6 tracking-[1.8px] capitalize text-muted">
+          Your Cart is empty.
+        </p>
+      </div>
+      <a href="javascript:;" class="close_btn close_cart" aria-label="close">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-close-small" viewBox="0 0 12 13">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M8.486 9.33 2.828 3.67M2.885 9.385l5.544-5.77"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="h-full flex items-center justify-center">
+      <a
+        href="{{ routes.all_products_collection_url }}"
+        class="button font-Golos text-sm md:text-md font-normal leading-6 md:leading-9 tracking-[1.8px] capitalize border-b hover:pb-1 duration-300"
+      >
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    function sucss(t) {
+      var e = $(t),
+      i = $("<div>").append(e),
+      n = i.find(".count").text();
+      var o = i.find(".g_side_cart").html();
+      var cov = i.find(".g-covid-bar").html();
+      $(".g-covid-bar").html(cov),
+      $(".g_side_cart").html(o),
+      {% unless template contains 'cart' %}
+        $('.g_side_cart').addClass('active');
+        $('body').addClass('no-scroll cart-open');
+      {% endunless %}
+      {% if template contains 'cart' %}
+        window.location = '/cart';
+      {% endif %}
+      $('.close-btn .header__nav-button').addClass('header__nav-button_open');
+      $('.cart_link').click(function () {
+        $('.g_side_cart').addClass('active');
+        $('body').addClass('no-scroll cart-open');
+        $('.page-overlay').addClass('active');
+        $('.close-btn .header__nav-button').addClass('header__nav-button_open');
+      })
+  
+      $('.close_cart').click(function () {
+        $('.g_side_cart').removeClass('active');
+        $('body').removeClass('no-scroll cart-open');
+        $('.page-overlay').removeClass('active');
+      })
+  
+  
+      function addItem(t) {
+        $.ajax({ type: "POST", url: "/cart/add.js", dataType: "json", data: $("#" + t).serialize(), success: Shopify.onSuccess, error: Shopify.onError });
+      }
+  
+  
+      $(".rem").on('click', function (e) {
+        e.preventDefault();
+  
+        var line = $(this).parents('.single').attr("data-line");
+        $(this).parents('.single').addClass("is-loading");
+  
+        $.ajax({
+          type: 'POST',
+          url: '/cart/change.js',
+          dataType: 'json',
+          data: 'quantity=' + 0 + '&line=' + line,
+          success: Shopify.onSuccess,
+          error: Shopify.onError
+        });
+      });
+  
+      $(".g_side_cart .g_prod_qty .qty__adjust").on("click", function () {
+        var t,
+        e = $(this),
+        i = e.parent(".g_prod_qty").find("input").val();
+        (t = e.hasClass("qty__adjust--plus") ? parseFloat(i) + 1 : 0 <= i ? parseFloat(i) - 1 : 1), e.parent().find("input").val(t);
+      });
+      $(".g_side_cart .g_prod_qty .qty__adjust").on('click', function (e) {
+        e.preventDefault();
+        var qty = $(this).parent('.g_prod_qty').find("input").val();
+        var line = $(this).parents('.single').attr("data-line");
+        $(this).parents('.single').addClass("is-loading");
+  
+        $.ajax({
+          type: 'POST',
+          url: '/cart/change.js',
+          dataType: 'json',
+          data: 'quantity=' + qty + '&line=' + line,
+          success: Shopify.onSuccess,
+          error: (Shopify.onError = function (XMLHttpRequest, textStatus) {
+            var data = eval("(" + XMLHttpRequest.responseText + ")");
+            data.message ? alert(data.message + "(" + data.status + "): " + data.description) : alert("Error : " + Shopify.fullMessagesFromErrors(data).join("; ") + "."), $(".addtocart").removeAttr("disabled");
+          })
+        });
+      });
+  
+      (Shopify.onError = function (XMLHttpRequest, textStatus) {
+        var data = eval("(" + XMLHttpRequest.responseText + ")");
+        data.message ? alert(data.message + "(" + data.status + "): " + data.description) : alert("Error : " + Shopify.fullMessagesFromErrors(data).join("; ") + "."), $(".addtocart").removeAttr("disabled");
+        $('.product-form__error-message').html(data.description);
+        $('.product-form__error-message-wrapper').show();
+      }),
+      (Shopify.fullMessagesFromErrors = function (t) {
+        var n = [];
+        return (
+          jQuery.each(t, function (i, t) {
+            jQuery.each(t, function (t, e) {
+              n.push(i + " " + e);
+            });
+          }),
+          n
+        );
+      });
+  
+      $('.changevariant').on('change', function () {
+        var variant_id = $(this).find(":selected").val();
+        var line = $(this).parents('.single').attr("data-line");
+        $(this).parents('.single').addClass("is-loading");
+  
+        $.ajax({
+          type: 'POST',
+          url: '/cart/change.js',
+          dataType: 'json',
+          data: 'quantity=' + 0 + '&line=' + line
+  
+        });
+  
+  
+        var data = {
+          'id': variant_id,
+          'quantity': 1
+        };
+  
+        setTimeout(function () {
+          $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            dataType: 'json',
+            data: data,
+            success: Shopify.onSuccess,
+            error: Shopify.onError
+          });
+        }, 500);
+      });
+    }
+  
+    $(".rem").on('click', function (e) {
+      e.preventDefault();
+      var line = $(this).parents('.single').attr("data-line");
+      $(this).parents('.single').addClass("is-loading");
+  
+      $.ajax({
+        type: 'POST',
+        url: '/cart/change.js',
+        dataType: 'json',
+        data: 'quantity=' + 0 + '&line=' + line,
+        success: Shopify.onSuccess,
+        error: Shopify.onError
+      });
+    });
+  
+    $(".g_side_cart .g_prod_qty .qty__adjust").on('click', function (e) {
+      e.preventDefault();
+      var qty = $(this).parent('.g_prod_qty').find("input").val();
+      var line = $(this).parents('.single').attr("data-line");
+      $(this).parents('.single').addClass("is-loading");
+  
+      $.ajax({
+        type: 'POST',
+        url: '/cart/change.js',
+        dataType: 'json',
+        data: 'quantity=' + qty + '&line=' + line,
+        success: Shopify.onSuccess,
+        error: (Shopify.onError = function (XMLHttpRequest, textStatus) {
+          var data = eval("(" + XMLHttpRequest.responseText + ")");
+          data.message ? alert(data.message + "(" + data.status + "): " + data.description) : alert("Error : " + Shopify.fullMessagesFromErrors(data).join("; ") + "."), $("#AddToCart, #AddToCart1").removeAttr("disabled");
+        })
+      });
+    });
+  
+    $(window).bind("load", function () {
+      function addItem(t) {
+        $.ajax({ type: "POST", url: "/cart/add.js", dataType: "json", data: $("#" + t).serialize(), success: Shopify.onSuccess, error: Shopify.onError });
+      }
+      $("#AddToCart, #AddToCart1").click(function (t) {
+        t.preventDefault();
+        var $btn = $(this);
+        var buttonText = $btn.find('span');
+        $btn.prop("disabled", true);
+        buttonText.text('Adding...');
+        addItem($btn.parents("form").attr("id"));
+
+        // Reset the button after 500ms
+        setTimeout(function () {
+          buttonText.text('Add to Cart');
+          $btn.prop('disabled', false);
+        }, 500);
+
+      });
+           
+  
+      $('.changevariant').on('change', function () {
+        var variant_id = $(this).find(":selected").val();
+        var line = $(this).parents('.single').attr("data-line");
+        $(this).parents('.single').addClass("is-loading");
+        $.ajax({
+          type: 'POST',
+          url: '/cart/change.js',
+          dataType: 'json',
+          data: 'quantity=' + 0 + '&line=' + line
+  
+        });
+  
+        var data = {
+          'id': variant_id,
+          'quantity': 1
+        };
+  
+        setTimeout(function () {
+          $.ajax({
+            type: 'POST',
+            url: '/cart/add.js',
+            dataType: 'json',
+            data: data,
+            success: Shopify.onSuccess,
+            error: Shopify.onError
+          });
+        }, 500);
+      });
+      (Shopify.onSuccess = function () {
+        {% comment %} $("#AddToCart, #AddToCart1").prop("disabled", false).text("Add to Cart"); {% endcomment %}
+        {% comment %} $("#button2").removeAttr("disabled"); {% endcomment %}
+        parseInt(jQuery('[name="quantity"]').val(), 10);
+        $.ajax({
+          type: "GET",
+          url: "/cart",
+          dataType: "html",
+          success: function (t) {
+  
+            sucss(t);
+          },
+        });
+      }),
+      (Shopify.onError = function (XMLHttpRequest, textStatus) {
+        var data = eval("(" + XMLHttpRequest.responseText + ")");
+        data.message ? alert(data.message + "(" + data.status + "): " + data.description) : alert("Error : " + Shopify.fullMessagesFromErrors(data).join("; ") + "."), $("#AddToCart, #AddToCart1").removeAttr("disabled");
+        $('.product-form__error-message').html(data.description);
+        $('.product-form__error-message-wrapper').show();
+      }),
+      (Shopify.fullMessagesFromErrors = function (t) {
+        var n = [];
+        return (
+          jQuery.each(t, function (i, t) {
+            jQuery.each(t, function (t, e) {
+              n.push(i + " " + e);
+            });
+          }),
+          n
+        );
+      });
+    });
+  
+  });
+</script>

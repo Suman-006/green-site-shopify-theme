@@ -1,0 +1,184 @@
+<section class="border-t border-greyTone py-14 md:py-20">
+    <div class="container">
+        <div class="xl:grid xl:grid-cols-3">
+            <div class="xl:col-span-2">
+                <div class="bg-green p-5 lg:p-20 space-y-2 lg:space-y-6">
+                    <h1 class="font-Inter font-semibold max-[320px]:text-xl text-2xl xl:text-4xl text-white uppercase">
+                        {{ section.settings.mainheading }}
+                    </h1>
+                    <div class="font-Inter font-medium text-base sm:text-xl text-white">
+                        {{ section.settings.subheading }}
+                    </div>
+                    {%- form 'contact', id: 'ContactForm', class: 'contact_form_class grid grid-cols-2 gap-8' -%}
+                        <input required type="text" name="contact[first_name]" placeholder="first name" autocomplete="first_name" value="{% if form.first_name %}{{ form.first_name }}{% elsif customer %}{{ customer.firstname }}{% endif %}"
+                            class="bg-transparent font-Inter font-medium text-sm sm:text-base text-white placeholder:capitalize placeholder:text-white border-b border-white p-1 focus:outline-0">
+
+                        <input required type="text" name="contact[last_name]" placeholder="last name" autocomplete="last_name" value="{% if form.last_name %}{{ form.last_name }}{% elsif customer %}{{ customer.first_name }}{% endif %}"
+                            class="bg-transparent font-Inter font-medium text-sm sm:text-base text-white placeholder:capitalize placeholder:text-white border-b border-white p-1 focus:outline-0">
+
+                        <input
+                            autocomplete="email"
+                            type="email"
+                            id="ContactForm-email"
+                            class="bg-transparent font-Inter font-medium text-sm sm:text-base text-white placeholder:capitalize placeholder:text-white border-b border-white p-1 focus:outline-0"
+                            name="contact[email]"
+                            spellcheck="false"
+                            autocapitalize="off"
+                            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                            aria-required="true"
+                            {% if form.errors contains 'email' %}
+                                aria-invalid="true"
+                                aria-describedby="ContactForm-email-error"
+                            {% endif %}
+                            placeholder="{{ 'templates.contact.form.email' | t }}"
+                        >
+                        {%- if form.errors contains 'email' -%}
+                            <small class="contact__field-error" id="ContactForm-email-error">
+                                <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+                                <span class="form__message">
+                                <span class="svg-wrapper">
+                                    {{- 'icon-error.svg' | inline_asset_content -}}
+                                </span>
+                                {{- form.errors.translated_fields.email | capitalize }}
+                                {{ form.errors.messages.email -}}
+                                </span>
+                            </small>
+                        {%- endif -%}
+
+                        <input
+                            type="tel"
+                            id="ContactForm-phone"
+                            class="bg-transparent font-Inter font-medium text-sm sm:text-base text-white placeholder:capitalize placeholder:text-white border-b border-white p-1 focus:outline-0"
+                            autocomplete="tel"
+                            name="contact[{{ 'templates.contact.form.phone' | t }}]"
+                            pattern="[0-9\-]*"
+                            value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+                            placeholder="{{ 'templates.contact.form.phone' | t }}"
+                        >
+
+                        <textarea rows="3"
+                            id="ContactForm-body"
+                            class="col-span-2 bg-transparent font-Inter font-medium text-sm sm:text-base text-white placeholder:capitalize placeholder:text-white border-b border-white p-1 focus:outline-0"
+                            name="contact[{{ 'templates.contact.form.comment' | t }}]"
+                            placeholder="{{ 'templates.contact.form.comment' | t }}">
+                            {{- form.body -}}
+                        </textarea>
+
+                        {%- if form.posted_successfully? -%}
+                            <h2 class="col-span-2 form-status form-status-list form__message text-white font-Golos text-md flex gap-2 outline-none shadow-none border-none" tabindex="-1" autofocus>
+                                {{- 'icon-success.svg' | inline_asset_content -}}
+                                {{ 'templates.contact.form.post_success' | t }}
+                            </h2>
+                         {%- elsif form.errors -%}
+                            <div class="col-span-2 form__message">
+                                <h2 class="form-status form-status-list form__message text-white font-Golos text-md flex gap-2 outline-none shadow-none border-none" role="alert" tabindex="-1" autofocus>
+                                {{- 'icon-error.svg' | inline_asset_content -}}
+                                {{ 'templates.contact.form.error_heading' | t }}
+                                </h2>
+                                
+                                <ul class="col-span-2 form-status-list caption-large text-white font-Golos text-md pt-2 pl-[20px] md:pl-[40px]" role="list">
+                                    <li>
+                                    <a href="#ContactForm-email" class="link" title="Error Message">
+                                        {{ form.errors.translated_fields.email | capitalize }}
+                                        {{ form.errors.messages.email }}
+                                    </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        {%- endif -%}
+                        <button type="submit"
+                            class="bg-white hover:bg-transparent duration-300 border border-white group text-green hover:text-white flex items-center gap-4 w-max p-2 px-6 md:p-4 md:px-14 ms-auto col-span-2">
+                            <span class="font-Golos text-base md:text-xl font-semibold leading-normal capitalize">
+                                submit
+                            </span>
+                        </button>
+
+                    {%- endform -%}
+                </div>
+            </div>
+            <div class="bg-greyTone p-5 md:p-10 space-y-2 md:space-y-6 flex flex-col justify-center">
+                <h2 class="font-Golos font-semibold text-xl md:text-2xl uppercase break-all">{{ section.settings.heading }}</h2>
+
+                <h4 class="font-Inter font-semibold text-base md:text-xl text-black capitalize flex flex-col gap-1">
+                    <span>
+                       {{ section.settings.address }}
+                    </span>
+                </h4>
+                <h5 class="font-Inter font-semibold text-base md:text-xl text-black capitalize flex gap-1">call us: <a
+                        class="underline" href="tel:{{ section.settings.phone }}">{{ section.settings.phone }}</a></h5>
+                
+                        {% assign web = section.settings.web | strip %}
+
+{% if web != blank %}
+  {% if web contains 'http://' or web contains 'https://' %}
+    {% assign final_url = web %}
+  {% else %}
+    {% assign final_url = 'https://' | append: web %}
+  {% endif %}
+
+  <h5 class="font-Inter font-semibold text-base md:text-xl text-black capitalize flex gap-1">
+    Website:
+    <a class="lowercase underline break-all" href="{{ final_url }}" target="_blank" rel="noopener">
+      {{ web }}
+    </a>
+  </h5>
+   {% render 'social-links' %}
+{% endif %}
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% schema %}
+{
+"name": "Contact",
+    "disabled_on": {
+        "groups": ["header", "footer"]
+    },
+    "settings": [
+        {
+            "type": "inline_richtext",
+            "id": "mainheading",
+            "default": "Contact Us",
+            "label": "Main Heading"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "subheading",
+            "default": "Got Questions or Comments? Reach Out and We're Here to Help!",
+            "label": "Sub Heading"
+        },
+        {
+            "type": "inline_richtext",
+            "id": "heading",
+            "default": "Contact Information",
+            "label": "t:sections.contact-form.settings.title.label"
+        },
+        {
+            "type": "textarea",
+            "id": "address",
+            "default": "45 main street, green park, usa",
+            "label": "Address"
+        },
+        {
+            "type": "text",
+            "id": "phone",
+            "default": "+(724) 7676",
+            "label": "Phone"
+        },
+        {
+            "type": "text",
+            "id": "email",
+            "default": "dev@gmail.com",
+            "label": "Email"
+        }, 
+        {
+            "type": "text",
+            "id": "web",
+            "default": "#",
+            "label": "Website"
+        }
+    ]
+}
+{% endschema %}
