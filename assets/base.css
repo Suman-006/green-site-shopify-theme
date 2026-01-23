@@ -1,6 +1,6 @@
 @font-face {
-  font-family: "Golos";
-  src: url("https://cdn.shopify.com/s/files/1/0725/2197/3986/files/GolosText-Regular_297bcc93-e88c-4f8f-be2e-113fd2ae6dcc.ttf?v=1733557007");
+  font-family: "Times New Roman";
+  src: url("https://cdn.shopify.com/s/files/1/0589/5362/9869/files/times.ttf?v=1769148600");
 }
 
 /* global things */
@@ -65,7 +65,7 @@ form#captcha_form {
     padding: 20px 0;
 }
 p.shopify-challenge__message{
-  font-family: Golos;
+  font-family: "Times New Roman", serif;
   font-size:20px;
 }
 form#captcha_form input.shopify-challenge__button.btn {
@@ -73,7 +73,7 @@ form#captcha_form input.shopify-challenge__button.btn {
     padding: 6px 20px;
     border-radius: 50px;
     color: #fff;
-    font-family: Golos;
+    font-family: "Times New Roman", serif;
     font-size:18px;
     border: 1px solid #436030;
     transition: 0.4s;
